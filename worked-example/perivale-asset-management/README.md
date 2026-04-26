@@ -42,13 +42,13 @@ Read these files in order if you want to follow the method's progression:
 6. [forcing-function.md](forcing-function.md), Stage 4 output. The monthly platform governance meeting that cascades over three disciplines.
 7. [koine-loop-run/](koine-loop-run/), one complete Koine Loop run, specifying the `holdings-current` reference data product end to end: plan, first draft, two reviews, revised draft, final.
 
-Each file can stand on its own if you want to sample rather than read linearly.
+Each file can stand on its own if you want to sample instead of reading linearly.
 
 ## What is deliberately not here
 
 - **No bus-factor audit output.** Stage 2 is named in the artefact map's context gap list but not demonstrated as its own artefact.
 - **No worked intent-readiness tracker or decision log.** The `readiness-gap-report` skill describes how the lab produces one; the artefact itself is left for an adopter to fill in with real team state.
-- **No Stage 5 cross-instance lift demonstrated.** The `extract-learning` skill describes the capability; the factory feedback output is left for a real running instance to produce.
+- **No Stage 5 cross-instance lift demonstrated.** Stage 5 produces cross-instance learnings that get lifted from `learnings/` of multiple running instances into the pack core via the `extract-learning` skill. A synthetic instance cannot demonstrate Stage 5 honestly: there is only one instance to compare against, and a fabricated cross-instance lift would teach the wrong shape (it would suggest the pack-builder invents the lift rather than waits for genuine cross-instance signal). An adopter looks in their own running instance's `learnings/` directory and the `extract-learning` skill output, surfaced quarterly to the pack maintainers, for the shape Stage 5 actually produces.
 - **No installable pack delivery.** This example is for reading, not adoption.
 
 If you want to go further than reading, fork the Koine-OS repo, run the bootstrap interview prompt against your own team, and produce your own artefact map. Do not copy Perivale's files into production use, the fiction is meant to make the method legible, not to double as a template.

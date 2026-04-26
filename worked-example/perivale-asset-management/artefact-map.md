@@ -66,7 +66,7 @@ dbt models, Python generators, and test suites that adopters can copy from direc
 The intent-readiness reconciliation artefact that drives the governance agenda.
 
 - **Producer:** Priya Raman.
-- **Consumer:** the monthly platform governance meeting attendees, which is the whole lab plus two stakeholder representatives.
+- **Consumer:** the monthly platform governance meeting attendees, which is the whole lab plus a representative from the downstream data consumer council and one from the central architecture function.
 - **Cadence:** monthly (the report was originally quarterly and was upgraded to monthly when the governance meeting was adopted as the forcing function).
 - **Context the producer needs:** the decision log, the readiness tracker, evidence files for state transitions.
 - **Where the context lives:** `governance/decision-log.md`, `governance/readiness-tracker.md`, `governance/evidence/*`.

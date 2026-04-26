@@ -14,7 +14,7 @@ tags:
 
 **Status:** Draft, Koine Loop iteration 2
 **Author:** Callum Diaz (via `spec-new-data-product`)
-**Date:** 2026-MM-DD
+**Date:** 2026-04-20
 
 ## Changes from draft-v1
 

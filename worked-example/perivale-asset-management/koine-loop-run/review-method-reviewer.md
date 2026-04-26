@@ -24,7 +24,7 @@ The method-reviewer audits whether the Koine Loop is being applied correctly. It
 
 ### Check 1, plan file exists before generator ran
 
-**PASS.** `plans/2026-MM-DD-holdings-current-bootstrap/plan.md` exists, dated before the draft. The plan names the generator, the inputs, and the reviewers explicitly.
+**PASS.** `plans/2026-04-20-holdings-current-bootstrap/plan.md` exists, dated before the draft. The plan names the generator, the inputs, and the reviewers explicitly.
 
 ### Check 2, generator invocation is recorded
 
@@ -32,7 +32,7 @@ The method-reviewer audits whether the Koine Loop is being applied correctly. It
 
 ### Check 3, output is a durable file, not a chat bubble
 
-**PASS.** `draft-v1.md` is committed to `plans/2026-MM-DD-holdings-current-bootstrap/`. Not a chat output.
+**PASS.** `draft-v1.md` is committed to `plans/2026-04-20-holdings-current-bootstrap/`. Not a chat output.
 
 ### Check 4, paired reviewer is present
 
@@ -41,8 +41,8 @@ The method-reviewer audits whether the Koine Loop is being applied correctly. It
 ### Check 5, output paths are explicit in the plan
 
 **PASS.** The plan declares:
-- Drafts at `plans/2026-MM-DD-holdings-current-bootstrap/draft-v${N}.md`.
-- Reviews at `plans/2026-MM-DD-holdings-current-bootstrap/review-<reviewer-name>.md`.
+- Drafts at `plans/2026-04-20-holdings-current-bootstrap/draft-v${N}.md`.
+- Reviews at `plans/2026-04-20-holdings-current-bootstrap/review-<reviewer-name>.md`.
 - Final at `spec-outputs/holdings-current.spec.md` after promotion.
 
 All three paths are explicit. The loop's audit trail will be navigable.

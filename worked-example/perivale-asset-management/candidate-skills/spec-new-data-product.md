@@ -78,7 +78,7 @@ On Claude Code:
 Task: spec out <product-name> as a reference data product
 Generator: spec-new-data-product
 Inputs:
-  - brief: plans/2026-MM-DD-<product>-bootstrap/seed-brief.md
+  - brief: plans/<YYYY-MM-DD>-<product>-bootstrap/seed-brief.md
   - related_contracts: data-contracts/<related-1>.contract.md, <related-2>.contract.md
   - patterns: patterns/catalogue.md
   - template: templates/data-product-specification.md
@@ -92,7 +92,7 @@ On Copilot:
 /koine-plan-first
 (same plan body)
 
-/koine-execute-plan #file:plans/2026-MM-DD-<product>-bootstrap/plan.md
+/koine-execute-plan #file:plans/<YYYY-MM-DD>-<product>-bootstrap/plan.md
 ```
 
 ## Owner

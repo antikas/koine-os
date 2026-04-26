@@ -18,7 +18,7 @@ aliases:
 
 **The monthly platform governance meeting.**
 
-Held on the first Tuesday of every month. Attendance: the four lab members plus two stakeholder representatives (one from the downstream data consumer council, one from the central architecture function). Duration: 90 minutes. Agenda fixed, the meeting cannot be converted to a general-purpose discussion.
+Held on the first Tuesday of every month. Attendance: the four lab members plus a representative from the downstream data consumer council and one from the central architecture function. Duration: 90 minutes. Agenda fixed, the meeting cannot be converted to a general-purpose discussion.
 
 Chosen because it was already happening. The lab did not invent a new meeting for the sake of Koine-OS. The meeting existed before the OS; it now carries the OS load.
 
@@ -68,6 +68,7 @@ Intent-readiness reconciliation is covered by the monthly meeting's first discip
 Aria Okonkwo owns the forcing function itself: the meeting, the cascade, and the remediation when the trigger fails.
 
 - **Deputy:** Priya Raman. If Aria is out the month of a meeting, Priya runs it.
+- **Priya-out scenario:** Priya is the trigger owner for Discipline 1 and the deputy for the meeting itself, so a Priya-out month needs explicit cover. Aria runs the gap report (Discipline 1) and Tomasz Weiss covers the catalogue trigger as Aria's stand-in for Discipline 2; Tomasz is closest to the catalogue work via reference-implementation crosslinks. The arrangement is named here so the cover does not have to be invented in the moment.
 - **Trigger owner for Discipline 1:** Priya Raman.
 - **Trigger owner for Discipline 2:** Aria Okonkwo (who holds the catalogue diff).
 - **Trigger owner for Discipline 3:** Callum Diaz.
@@ -85,6 +86,6 @@ A meeting that runs without producing this audit trail is flagged by the forcing
 
 ## Handoff
 
-The first forcing-function cycle was run with the full lab present plus Aria's manager sitting in as a witness. Aria did not leave the room until all three disciplines had fired in that cycle. The handoff record at `plans/2026-MM-DD-forcing-function-handoff/` captures the date, the witness, and the first-cycle evidence.
+The first forcing-function cycle was run with the full lab present plus Aria's manager sitting in as a witness. Aria did not leave the room until all three disciplines had fired in that cycle. The handoff record at `plans/2026-02-04-forcing-function-handoff/` captures the date, the witness, and the first-cycle evidence.
 
 From the second cycle onwards, the lab owns the forcing function unsupervised. The monthly meeting's audit trail is the ongoing evidence that the handoff held.

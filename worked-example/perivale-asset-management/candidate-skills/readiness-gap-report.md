@@ -86,6 +86,6 @@ Output: governance/gap-reports/<YYYY-MM>.md (after promotion)
 
 ## Notes
 
-- The skill is the load-bearing capture of Priya's highest bus-factor risk (the artefact map flags this). Running it as a skill rather than as Priya's private practice is the whole reason it is in the MVO.
+- The skill is the load-bearing capture of Priya's highest bus-factor risk (the artefact map flags this). Running it as a skill, not as Priya's private practice, is the whole reason it is in the MVO.
 - The previous-report input is recommended for any run after the first. The first run has no predecessor and does not cross-reference.
 - Gap-report output drives the agenda of the monthly platform governance meeting. The meeting reviews the Priorities section and disposes of each item (migrate, accept, escalate).

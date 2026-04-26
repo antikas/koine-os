@@ -41,7 +41,7 @@ The eight verification criteria declared in [`candidate-skills/spec-new-data-pro
 
 **FAIL.**
 
-- **Finding.** Two of the three downstream consumers are named teams with named leads ("Client Reporting team, lead Marcus Feld"; "Compliance Monitoring team, lead Yusuf Al-Rashid"). The third is "The risk team", which is a role rather than a named team. The Perivale data organisation in fact has three risk-adjacent teams (Intraday Risk, Overnight Risk, Stress Testing), each with a different lead.
+- **Finding.** Two of the three downstream consumers are named teams with named leads ("Client Reporting team, lead Marcus Feld"; "Compliance Monitoring team, lead Yusuf Al-Rashid"). The third is "The risk team", which names a role, not a team. The Perivale data organisation in fact has three risk-adjacent teams (Intraday Risk, Overnight Risk, Stress Testing), each with a different lead.
 - **Required change.** Name the specific team and its lead with a handle. Based on the brief, the intended consumer is Intraday Risk; confirm with the brief author and amend.
 
 ### Criterion 5, every data-quality rule has a matching test
@@ -54,7 +54,7 @@ The eight verification criteria declared in [`candidate-skills/spec-new-data-pro
   3. **Positive quantities, no test declared.** FAIL.
   4. Currency-market-value consistency, custom test. PASS.
   5. Completeness, custom test. PASS.
-- **Required change.** Declare a matching test for rule 3. A dbt `singular` test asserting `quantity != 0` on the model would suffice; alternatively, make the rule an implementation note rather than a contract rule and drop it from this section.
+- **Required change.** Declare a matching test for rule 3. A dbt `singular` test asserting `quantity != 0` on the model would suffice; alternatively, make the rule an implementation note instead of a contract rule and drop it from this section.
 
 ### Criterion 6, applicable patterns are cited by name with ADR numbers
 

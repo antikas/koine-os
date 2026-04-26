@@ -70,4 +70,4 @@ The current snapshot of client portfolio positions, as of the most recent market
 
 ## Handoff to reference implementation
 
-The reference implementation work owned by Tomasz Weiss starts from this file. The reference implementation plan opens at `plans/2026-MM-DD-holdings-current-refimpl/`. The spec is frozen at v1.0; any future changes flow through the `review-data-contract` skill and produce v1.1 (non-breaking) or v2.0 (breaking).
+The reference implementation work owned by Tomasz Weiss starts from this file. The reference implementation plan opens at `plans/2026-05-13-holdings-current-refimpl/`. The spec is frozen at v1.0; any future changes flow through the `review-data-contract` skill and produce v1.1 (non-breaking) or v2.0 (breaking).
