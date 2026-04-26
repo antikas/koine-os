@@ -12,7 +12,7 @@ aliases:
 
 # Skill Template (six-file pattern)
 
-Every skill in a Koine-OS derivative pack is constructed from six files. The pattern was formalised on 2026-04-13 after two consecutive derivative builds (architecture pack 2026-04-12, product-management pack 2026-04-13) confirmed that ad-hoc per-skill structures slow the pack-builder and break the runtime-neutrality guarantee.
+Every skill in a Koine-OS derivative pack is constructed from six files. The pattern was formalised after consecutive derivative builds confirmed that ad-hoc per-skill structures slow the pack-builder and break the runtime-neutrality guarantee.
 
 ## The six files
 
@@ -40,7 +40,7 @@ A pack supporting both runtimes ships both adapter wrappers (items 4 and 5 expan
 
 ## Discovery
 
-The flat `prompts/` and `templates/` layout is what Copilot's `/prompt-name` discovery actually works with. Nested per-skill folders (`skills/<skill-name>/generator.md`) break invocation and were dropped after the first build session of the second derivative.
+The flat `prompts/` and `templates/` layout is what Copilot's `/prompt-name` discovery actually works with. Nested per-skill folders (`skills/<skill-name>/generator.md`) break invocation and were dropped from the standard shape.
 
 ## Where to start
 

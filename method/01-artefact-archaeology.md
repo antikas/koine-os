@@ -19,7 +19,7 @@ Before anyone talks about skills, the factory has to know what the team actually
 
 Artefact archaeology does the reverse. It starts from real outputs the team is producing this week, this month, this quarter, and asks what context each of those outputs requires. The method is named *archaeology* on purpose: the work is excavation, not invention.
 
-## Positioning gate (added 2026-04-13 from second derivative pack build)
+## Positioning gate
 
 Before archaeology begins, the pack-builder spends the opening conversation on positioning. The positioning gate is a checklist with five items:
 
@@ -29,9 +29,9 @@ Before archaeology begins, the pack-builder spends the opening conversation on p
 4. **Stewardship.** Who maintains this pack, and how openly is that named? If the steward is a person, name them. If it is a function, name that.
 5. **Explicitly not claimed.** What institutional backing, mandate, or function is the pack not claiming? Most overclaim happens by silence; the speaker leaves the field unmarked and the reader fills in the maximum claim.
 
-The gate exists because the second derivative pack iterated through four positioning framings before any skill was specified. Every skill specified before that positioning landed had to be revisited once it did, so locking positioning first saved the rework. Future packs run the gate first; the archaeology interview begins after positioning is locked.
+The gate exists because skipping it costs rework: every skill specified before positioning lands has to be revisited once it does. Locking positioning first saves the cost. Future packs run the gate first; the archaeology interview begins after positioning is locked.
 
-## Optional principles declaration (added 2026-04-13)
+## Optional principles declaration
 
 At the same point as positioning, the pack-builder declares which of the four optional core principles (org-neutrality, unilateral usability, cycles-first-class, findability-by-register) the pack will adopt. The declaration goes into `koine-os-instance.md` frontmatter:
 

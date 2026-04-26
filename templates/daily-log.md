@@ -78,7 +78,7 @@ This makes the daily log parseable as a change history without needing to open g
 Use `##` headers for distinct threads of work. A day might have:
 
 ```markdown
-## Koine-OS: Phase 1 Session E
+## Data platform instance: contract review
 
 - ADDED: <files>
 - MODIFIED: <files>

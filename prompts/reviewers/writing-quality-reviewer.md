@@ -211,7 +211,7 @@ target: <path to reviewed file>
 | Line (approx) | Fingerprint type | Matched text | Suggested rewrite |
 |---------------|------------------|--------------|-------------------|
 | 42 | em dash | "the disciplines, they are" | Split into two sentences, or use a colon |
-| 48 | en dash | "Sessions A-E of Phase 1" (was "A[en-dash]E") | Replace with ASCII hyphen |
+| 48 | en dash | "items 3-5" (was "items 3[en-dash]5") | Replace with ASCII hyphen |
 | 67 | not-X-but-Y | "Infrastructure, not ceremony" | Restate as direct claim: "Infrastructure" |
 | 103 | staccato triple | "The factory handles discovery. The tooling handles portability. The loop handles quality." | Merge or vary sentence lengths |
 

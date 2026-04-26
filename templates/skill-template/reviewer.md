@@ -40,7 +40,7 @@ aliases:
 
 ...
 
-### N. Writing discipline (standard block, added 2026-04-13)
+### N. Writing discipline (standard block)
 
 - [ ] No em-dashes (U+2014) anywhere
 - [ ] No en-dashes (U+2013) anywhere; ASCII hyphens (U+002D) only

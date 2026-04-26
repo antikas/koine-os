@@ -172,7 +172,7 @@ Writing quality is audited separately by its own Tier 1 reviewer because prose i
 
 ## Worked examples from the author's vault
 
-Every discipline above is run on the author's personal knowledge vault, which is the n=1 Koine-OS instance that Phase 1.5 will formally declare. Concrete examples:
+Every discipline above is run on the author's personal knowledge vault, the n=1 Koine-OS instance. Concrete examples:
 
 - **SSOT:** `VAULT_INDEX.md` at the root is the single map; every project has one `current-focus.md` that is the source of truth for that project's state; everything else is a pointer.
 - **Archive-not-delete:** `archive/CONVENTION.md` documents the provenance-header rule; archived vault content retains its original path in the archive tree.
@@ -186,7 +186,7 @@ Every discipline above is run on the author's personal knowledge vault, which is
 - **Forcing functions:** The `/session-end` skill commits and logs; the daily log append rule; the status dashboard update rule; `/vault-lint` for health checks.
 - **Intent-readiness separation:** Exposed in `status/dashboard.md` where each project has distinct "decided/planned" and "actually done" columns, and in the daily log where decisions are distinguished from deliverables.
 
-Phase 1.5 will formalise the vault as a Koine-OS instance and audit it against this document. Any discipline that fails the audit becomes a back-fill task to the core.
+The vault is audited against the disciplines listed above. Any discipline that fails the audit becomes a back-fill task to the core.
 
 ## Related files
 

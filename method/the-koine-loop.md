@@ -17,7 +17,7 @@ aliases:
 
 ## Why this document exists
 
-A library of prompts is not a discipline. A library plus a loop is. The Koine Loop is the operating rhythm of every significant output in the pack, and it is the mechanism by which Koine-OS outputs converge on quality rather than drifting with model stochasticity.
+A library of prompts is not a discipline. A library plus a loop is. The Koine Loop is the operating rhythm of every significant output in the pack, and it is the mechanism by which Koine-OS outputs converge on quality rather than drifting with the natural run-to-run variability of language models.
 
 The loop is simple to state:
 
@@ -76,7 +76,7 @@ plans/YYYY-MM-DD-topic/draft-v1.md
 
 A chat bubble cannot be reviewed a month later. A file can. Every significant generator output in Koine-OS lives as a committed file, regardless of runtime.
 
-This applies to intermediate artefacts as well. If a generator produces research notes, interview summaries, or option analyses along the way, each goes to its own file under `plans/YYYY-MM-DD-topic/`. The Stulberg pattern of multiple agents writing to temp files rather than returning to the parent is the correct shape here, because parent context windows are a finite resource and should not be spent on drafts.
+This applies to intermediate artefacts as well. If a generator produces research notes, interview summaries, or option analyses along the way, each goes to its own file under `plans/YYYY-MM-DD-topic/`. The right shape here is what Hannah Stulberg named the multi-agent temp-file pattern: child agents write to files, the parent reads pointers back rather than reading the children's full output. Parent context windows are a finite resource and should not be spent on drafts.
 
 ### Step 3: review
 

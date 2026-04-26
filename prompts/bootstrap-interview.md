@@ -25,6 +25,17 @@ aliases:
 
 If any input is missing, halt and ask. Do NOT invent answers.
 
+### What good input looks like
+
+Examples of acceptable inputs:
+
+- **`team_name`**: a specific name even if it is internal-only ("Perivale Data Platform Lab"; "the API platform team in the Banking Group"). Not "the data team" (too generic) or "TBD" (placeholder).
+- **`team_lead`**: a named person with a role ("Aria Okonkwo, Lab Lead"; "Sarah Chen, VP Engineering"). Not "the lead" or "the manager" (anonymous).
+- **`real_output_sample`**: a folder of recent real outputs the team produced (last-month PR titles, last-quarter specs, last-sprint retro notes, recent meeting minutes). The more recent and specific, the better. Not "use the team's collective memory" (no captured artefact to read) or "we will provide later" (interview cannot proceed).
+- **`domain`**: a one-line description with enough specificity to constrain the interview ("data platform engineering for an asset manager: contract review, pattern catalogue, reference implementations"; "product management for the billing platform of a SaaS company"). Not "we do data stuff" (too vague to filter the interview) or "knowledge work" (too broad).
+
+If the inputs are vague, the bootstrap output will be vague, and Stage 2 will not have anything to rank.
+
 ### Transformation
 
 Conduct a structured interview of the team lead and cross-check their answers against the real output sample. Produce a draft artefact map following the `templates/artefact-map.md` structure. The interview has five sections:

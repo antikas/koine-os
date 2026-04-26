@@ -1,6 +1,6 @@
 ---
 name: Method Documents Index
-description: Index of the nine method documents that make up the Koine-OS method, the five numbered stages plus three thematic documents
+description: Index of the Koine-OS method documents (five numbered stages plus three thematic documents) plus reference material
 type: index
 tags:
   - type/index
@@ -11,7 +11,7 @@ aliases:
 
 # Method documents
 
-The Koine-OS method is five numbered stages plus three thematic documents that cut across every stage. Read [00-overview.md](00-overview.md) first; it carries the at-a-glance map.
+The Koine-OS method is five numbered stages plus three thematic documents that cut across every stage. Recommended reading order: [00-overview.md](00-overview.md) first for the at-a-glance map; then the five numbered stages in order (01 through 05); then the three thematic documents alongside (not after, they cut across every stage so a return reading is normal).
 
 ## The five numbered stages
 
@@ -28,6 +28,12 @@ Read alongside the stages, not after them.
 - [the-koine-loop.md](the-koine-loop.md), the operating rhythm. Plan, generate, review, revise, loop. Every significant artefact passes through one cycle.
 - [knowledge-discipline.md](knowledge-discipline.md), the eleven knowledge disciplines that keep an instance's state coherent over time
 - [intent-readiness-separation.md](intent-readiness-separation.md), the principle that decision and capability are separate state machines
+
+## Reference
+
+Read when curious, not in sequence.
+
+- [agent-archetypes.md](agent-archetypes.md), twelve Greek-named role archetypes the pack offers as one capability-first vocabulary for AI-and-human work-sharing. Optional. The worked example uses real names, not archetypes.
 
 ## Where to next
 

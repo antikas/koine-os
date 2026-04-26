@@ -76,6 +76,15 @@ The comparison section in `method/the-koine-loop.md` is allowed. A neutral promp
 
 The method documents also cross-reference the adapter READMEs. That is fine. What is not fine is the method document itself containing content that only makes sense for one runtime.
 
+### The two-layer rule
+
+The runtime-neutrality requirement applies in two layers, with different strictness:
+
+- **Architectural neutrality (strict).** Every method document, neutral prompt, neutral reviewer, and template must be functional on any supported runtime. A reader following the pack on Claude Code and a reader following it on Copilot reach the same artefacts via different mechanics. Templates in particular are runtime-neutral because adopters copy them; an adopter on Copilot must not inherit Claude-Code-shaped placeholders. **Architectural surface FAILs on any runtime-specific marker.**
+- **Editorial colour (relaxed).** Worked examples drawn from the author's lived practice are written in the runtime the author actually uses (Claude Code). The category covers the `/session-end` example in `method/knowledge-discipline.md` and the vault-instance pattern in `method/04-forcing-function-handoff.md`. Both are concrete demonstrations of the principle in the author's lived setup. They are not runtime canonicality; they are a practitioner showing their working. An adopter on Copilot reading these examples sees the shape of the discipline, then translates into Copilot mechanics via the adapter. **Editorial surface PASSes on author-vault examples provided they are recognisable as such.**
+
+If a reader needs the runtime-neutral form of any author-vault example, the relevant Copilot construction lives in `adapters/copilot/`. If a reader is unsure whether a runtime-specific reference is architectural or editorial, the test is: would copying this verbatim into a Copilot instance work? If yes, it is architectural and must be neutral. If no, it is editorial and Claude Code colour is allowed.
+
 ## Checks
 
 For every in-scope file, run the scan below. The scan is mechanical, no judgment calls.

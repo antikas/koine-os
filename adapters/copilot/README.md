@@ -46,7 +46,7 @@ Copilot gives you less native support for the Koine Loop than Claude Code does. 
 
 ### What Copilot does not give you (and how the adapter works around it)
 
-- **No plan mode equivalent.** Claude Code's plan mode is a first-class runtime feature. Copilot has agent mode, which is closer to Claude Code's execution than to its planning. The adapter provides a two-prompt pattern to replicate plan mode:
+- **No plan mode equivalent.** Claude Code's plan mode is a first-class runtime feature. Copilot has agent mode, which is closer to Claude Code's execution than to its planning. The adapter provides a two-prompt pattern to replicate plan mode (both prompts ship in this folder, at [prompts/plan-first.prompt.md](prompts/plan-first.prompt.md) and [prompts/execute-plan.prompt.md](prompts/execute-plan.prompt.md), and are copied into a Copilot instance during snapshot):
   1. `/koine-plan-first` produces a plan file in `plans/YYYY-MM-DD-<topic>/plan.md`. Halts.
   2. User reviews and edits the plan file.
   3. `/koine-execute-plan plans/YYYY-MM-DD-<topic>/plan.md` reads the plan and executes it.

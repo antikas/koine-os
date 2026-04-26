@@ -19,6 +19,12 @@ This adapter wires Koine-OS's runtime-neutral prompts into Claude Code's convent
 
 The adapter is thin by design. The authoritative content of every generator and reviewer lives in the koine-os snapshot's `prompts/` directory as neutral-form markdown. This adapter provides only the Claude Code-specific wrapping needed for skills to be discovered, invoked, and wired into plan mode.
 
+## What an instance carries
+
+Every Koine-OS instance starts with a `koine-os-instance.md` file at the instance root. This file declares the instance: which version of the koine-os core was snapshotted, when adoption began, who leads the instance, and which optional core principles the instance has adopted. Tier 1 reviewers read this file before applying their checks (a reviewer for an optional principle the instance has not adopted reports `SKIPPED`).
+
+The worked example in this repo has its instance declaration at [worked-example/perivale-asset-management/koine-os-instance.md](../../worked-example/perivale-asset-management/koine-os-instance.md). When you create your own instance, this is the first file you write. It lives next to the snapshotted core, your `CLAUDE.md` root context, and your `plans/` folder.
+
 ## Claude Code primitives and their Koine-OS mapping
 
 | Claude Code primitive | Koine-OS use |

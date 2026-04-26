@@ -29,7 +29,7 @@ The temptation at this stage is enormous. The artefact map and bus-factor list b
 
 ## Activities
 
-1. **Select three to five skills** from the top of the Stage 2 priority list. Resist the urge to add a sixth. Every additional skill dilutes adoption and thickens the context window.
+1. **Select three to five skills** from the top of the Stage 2 priority list. Resist the urge to add a sixth. Every additional skill dilutes adoption and bloats the working memory the AI assistant has to load.
 
 2. **For each skill, define the generator and its paired reviewer:** A generator without a reviewer is not a Koine-OS skill. See [the-koine-loop.md](the-koine-loop.md).
 
@@ -37,7 +37,7 @@ The temptation at this stage is enormous. The artefact map and bus-factor list b
    - What goes in the root context file? (Small. Very small.)
    - What goes in nested context files, scoped by team area?
    - What is runtime-loaded at invocation time?
-   - How does the 5-minute navigability test pass. can any newcomer or agent reach relevant guidance in under five minutes from any entry point?
+   - Does the 5-minute navigability test pass: starting from any entry point, can a newcomer or AI agent reach the relevant guidance for their task in under five minutes?
 4. **Assign ownership to each skill area:** Every skill has a named owner. a person, not a role. who is accountable for keeping it current.
 5. **Wire through the adapter:** Claude Code adapter for Claude Code runtimes, Copilot adapter for Copilot runtimes. Dual-runtime teams wire both.
 

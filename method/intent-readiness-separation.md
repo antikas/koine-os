@@ -17,7 +17,7 @@ aliases:
 
 ## Why this document exists
 
-This is the principle that causes the most failures in technology governance, and it generalises beyond technology to every knowledge domain Koine-OS touches. Most teams conflate *what has been decided* with *what is operationally real*, and the conflation is where canonical artefacts lose the trust of the people they exist to serve.
+This is the pattern behind more technology-governance failures than any other, and it generalises beyond technology to every domain the pack touches. Most teams conflate *what has been decided* with *what is operationally real*, and the conflation is where canonical artefacts lose the trust of the people they exist to serve.
 
 The principle comes from *Architecture as Context* (2026-03-23):
 
