@@ -1,6 +1,6 @@
 ---
 name: Reviewer Prompts Index
-description: Index of the runtime-neutral reviewer prompts in the Koine-OS pack; six Tier 1 reviewers plus four optional-primitive reviewers
+description: Index of the runtime-neutral reviewer prompts in the Koine-OS pack; seven Tier 1 reviewers plus four optional-primitive reviewers
 type: index
 tags:
   - type/index
@@ -15,7 +15,7 @@ Runtime-neutral reviewer prompts. Reviewers run paired with a generator (per the
 
 ## Tier 1 reviewers
 
-These six are the universal Tier 1 set. Every Koine-OS instance runs them.
+These seven are the universal Tier 1 set. Every Koine-OS instance runs them.
 
 - [method-reviewer.md](method-reviewer.md), audits compliance with the Koine Loop, plan-before-generator, durable drafts, paired-reviewer-present, explicit output paths
 - [ownership-forcing-function-reviewer.md](ownership-forcing-function-reviewer.md), audits named owners, deputies, forcing-function cadence, first-cycle audit trail
@@ -23,6 +23,7 @@ These six are the universal Tier 1 set. Every Koine-OS instance runs them.
 - [context-architecture-reviewer.md](context-architecture-reviewer.md), audits root context size, INDEX coverage, the five-minute navigability test
 - [runtime-neutrality-reviewer.md](runtime-neutrality-reviewer.md), audits leakage of runtime-specific syntax across neutral surfaces (method, prompts, templates)
 - [writing-quality-reviewer.md](writing-quality-reviewer.md), audits AI fingerprints, practitioner voice, credential calibration, prior art
+- [plain-language-reviewer.md](plain-language-reviewer.md), audits adopter-facing content for assumed-knowledge issues; asks "can a non-AI-native reader follow this"
 
 ## Optional-primitive reviewers
 

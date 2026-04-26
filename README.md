@@ -93,7 +93,7 @@ The repository is small. Each major directory carries an `INDEX.md` (a one-page 
 
 - [method/](method/), the method documents, five numbered stages and three thematic principles. Start with [method/00-overview.md](method/00-overview.md). Full list and recommended reading order in [method/INDEX.md](method/INDEX.md).
 - [prompts/](prompts/), runtime-neutral generator prompts. The entry point for a fresh adoption is [prompts/bootstrap-interview.md](prompts/bootstrap-interview.md). Full list in [prompts/INDEX.md](prompts/INDEX.md).
-- [prompts/reviewers/](prompts/reviewers/), six Tier 1 reviewers (the gates that must pass on every adoption) plus four optional-primitive reviewers (the gates a pack opts into based on its audience). See [prompts/reviewers/INDEX.md](prompts/reviewers/INDEX.md).
+- [prompts/reviewers/](prompts/reviewers/), seven Tier 1 reviewers (the gates that must pass on every adoption) plus four optional-primitive reviewers (the gates a pack opts into based on its audience). See [prompts/reviewers/INDEX.md](prompts/reviewers/INDEX.md).
 - [templates/](templates/), artefact templates referenced by the method and the prompts: frontmatter, daily log, archive header, plan folder convention, instance declaration shape, plus the skill-template and registers-scaffold subfolders. See [templates/INDEX.md](templates/INDEX.md).
 - [adapters/claude-code/](adapters/claude-code/) and [adapters/copilot/](adapters/copilot/), runtime-specific wiring. Start with each adapter's `README.md`.
 - [worked-example/perivale-asset-management/](worked-example/perivale-asset-management/), the worked example demonstrating every method stage end to end. For reading only, not adoption.
