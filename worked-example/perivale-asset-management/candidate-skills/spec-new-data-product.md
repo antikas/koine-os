@@ -71,6 +71,8 @@ The reviewer is `method-reviewer` from the core, plus a lab-local `spec-reviewer
 
 ## Invocation pattern
 
+The skill is invoked via the runtime's plan-first prompt: it produces a plan file, the user reviews and approves, then the plan executes the generator and reviewers in turn. Both runtimes use the same plan file shape; only the slash-command syntax differs.
+
 On Claude Code:
 
 ```

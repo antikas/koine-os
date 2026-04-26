@@ -15,7 +15,7 @@ Four-person data platform lab inside a larger data organisation at a UK-scale as
 
 ## Method
 
-The lab runs Koine-OS. The method is canonical, see [koine-os/method/00-overview.md](koine-os/method/00-overview.md). Every significant artefact produced by the lab goes through the Koine Loop, see [koine-os/method/the-koine-loop.md](koine-os/method/the-koine-loop.md).
+The lab runs Koine-OS. In a real instance, the pack lives at `koine-os/` as a snapshot, and the method documents resolve at `koine-os/method/`. The at-a-glance map is `koine-os/method/00-overview.md`; every significant artefact produced by the lab goes through the Koine Loop documented in `koine-os/method/the-koine-loop.md`. The paths above are how this file would resolve inside a populated instance, not within the public pack repository.
 
 ## Ownership
 

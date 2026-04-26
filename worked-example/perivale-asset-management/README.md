@@ -17,7 +17,7 @@ aliases:
 
 Perivale Asset Management, the Data Platform Lab, and the four colleagues named below are invented. No real company exists under this name. Every URL in this example is `example.com`. Every dataset reference is fictional. Every figure is obviously made up.
 
-The worked example exists so a reader coming to Koine-OS for the first time can see every stage of the method and every layer of the pack running on a plausible-looking team, without the content being lifted from any real practitioner's work.
+This example exists so a reader coming to Koine-OS for the first time can see every stage of the method running on a plausible-looking team, without the content being lifted from any real practitioner's work. Read it to understand the method. Do not copy its files into your own instance: after you understand the method here, fork the pack and run the bootstrap interview against your own team. Your real team's outputs are what your instance should be built from, not Perivale's.
 
 ## The team
 
