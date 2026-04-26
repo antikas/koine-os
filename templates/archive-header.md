@@ -83,7 +83,7 @@ archive/
 ---
 archived: true
 archived-date: 2026-02-26
-archived-by: Georgios
+archived-by: <archiver-name>
 archived-reason: >
   Article 01 of the Engineering in the AI Era series was published. The working
   folder is archived; future articles in the series live under a new folder
@@ -97,7 +97,7 @@ original-frontmatter-preserved: true
 
 **This file is archived:** Content below is preserved for historical reference but is no longer authoritative.
 - **Archived on:** 2026-02-26
-- **Archived by:** Georgios
+- **Archived by:** <archiver-name>
 - **Reason:** Article 01 published; series moved to blog repo under new folder
 - **Current guidance:** projects/blog/series/engineering-ai-era/
 - **Original path:** projects/engineering-ai-era/current-focus.md

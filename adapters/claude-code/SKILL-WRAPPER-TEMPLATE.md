@@ -59,7 +59,7 @@ This wrapper is versioned with its instance, not with the core. When the core is
 
 ## How the bootstrap skill uses this template
 
-During Phase 1 Session D (adapter creation) and Phase 2+ (instance bootstrap), the bootstrap skill reads `~/knowledge/projects/koine-os/prompts/` to discover every neutral prompt, reads each prompt's frontmatter, and emits one wrapper per prompt into the target instance's `.claude/skills/` directory using this template. The emission is mechanical: no human judgment required.
+During adapter creation and instance bootstrap, the bootstrap skill reads the koine-os snapshot's `prompts/` directory to discover every neutral prompt, reads each prompt's frontmatter, and emits one wrapper per prompt into the target instance's `.claude/skills/` directory using this template. The emission is mechanical: no human judgment required.
 
 ## What the runtime-neutrality Tier 1 reviewer checks in wrappers
 

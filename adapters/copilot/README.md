@@ -116,7 +116,7 @@ Typical instance layout:
 When a Koine-OS instance is bootstrapped on Copilot, the core is snapshotted the same way as for Claude Code: copied, not linked, at a version stamp. The snapshot process:
 
 1. Decide the instance location (e.g. `D:/src/<your-instance-name>/`).
-2. Copy the core directory tree from `~/knowledge/projects/koine-os/` to the instance at `koine-os/`.
+2. Copy the koine-os core (your local clone of `github.com/antikas/koine-os`, or your existing snapshot location) to the instance at `koine-os/`.
 3. Record the snapshot version in the instance's root `koine-os-instance.md` file: *pulled from koine-os v0.N on YYYY-MM-DD*.
 4. Copy `adapters/copilot/copilot-instructions.md` to `.github/copilot-instructions.md` and fill in the placeholders.
 5. Copy `adapters/copilot/PROMPT-WRAPPER-TEMPLATE.md` and use it to generate `.github/prompts/<name>.prompt.md` for every neutral prompt the instance wants to use.

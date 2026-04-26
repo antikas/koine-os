@@ -45,7 +45,7 @@ The canonical title of the file, as it should appear in indices and navigation. 
 One line. Explains what the file is *for*, not what it contains. This field is used by indices, tag searches, and AI agents loading context, it must be useful in isolation.
 
 **Bad:** `description: Thoughts on databases`
-**Good:** `description: Firestore vs PowerSync+Postgres decision for WonderPlay, rationale, trade-offs, current state`
+**Good:** `description: Firestore vs PowerSync+Postgres decision for the mobile sync layer, rationale, trade-offs, current state`
 
 ### `type` (required)
 
@@ -153,7 +153,7 @@ related:
 
 source_url: https://www.aakashg.com/hannah-stulberg-podcast/
 author: Hannah Stulberg
-captured: 2026-04-10
+captured: <YYYY-MM-DD>
 captured_by: <agent-name-or-team-member>
 status: raw-source
 ---
@@ -175,7 +175,7 @@ aliases:
   - Koine-OS Focus
 
 status: active
-owner: Georgios
+owner: <owner-name>
 ---
 ```
 

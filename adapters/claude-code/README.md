@@ -17,7 +17,7 @@ aliases:
 
 This adapter wires Koine-OS's runtime-neutral prompts into Claude Code's conventions so that an instance running on Claude Code can invoke the pack's generators and reviewers with minimum friction.
 
-The adapter is thin by design. The authoritative content of every generator and reviewer lives in `~/knowledge/projects/koine-os/prompts/` as neutral-form markdown. This adapter provides only the Claude Code-specific wrapping needed for skills to be discovered, invoked, and wired into plan mode.
+The adapter is thin by design. The authoritative content of every generator and reviewer lives in the koine-os snapshot's `prompts/` directory as neutral-form markdown. This adapter provides only the Claude Code-specific wrapping needed for skills to be discovered, invoked, and wired into plan mode.
 
 ## Claude Code primitives and their Koine-OS mapping
 
@@ -77,7 +77,7 @@ The rules:
 When a Koine-OS instance is bootstrapped on Claude Code, the core is snapshotted, copied, not linked, at a version stamp. The snapshot process:
 
 1. Decide the instance location (e.g. `D:/src/<your-instance-name>/`).
-2. Copy the core directory tree from `~/knowledge/projects/koine-os/` to the instance at `koine-os/` (instance-root/koine-os/).
+2. Copy the koine-os core (your local clone of `github.com/antikas/koine-os`, or your existing snapshot location) to the instance at `koine-os/` (instance-root/koine-os/).
 3. Record the snapshot version in the instance's root `koine-os-instance.md` file: *pulled from koine-os v0.N on YYYY-MM-DD*.
 4. Copy `adapters/claude-code/SKILL-WRAPPER-TEMPLATE.md` and use it to generate `.claude/skills/<name>.md` for every neutral prompt the instance wants to use.
 5. Create the instance root `CLAUDE.md` referencing `koine-os/method/` and the team's own context files.
@@ -115,7 +115,7 @@ Subsequent snapshot updates follow the same pattern. A new snapshot is a new cop
 ## Anti-patterns specific to Claude Code
 
 - **Relying on auto-invoke in production:** The 70 percent rate is good for interactive exploration; it is not good for a reviewed Koine Loop cycle. Name skills explicitly in plan files.
-- **Putting prompt content into the wrapper:** The wrapper must point at `~/knowledge/projects/koine-os/prompts/<name>.md`. Copying content breaks snapshot updates.
+- **Putting prompt content into the wrapper:** The wrapper must point at the snapshotted `koine-os/prompts/<name>.md` (relative to the instance root). Copying content breaks snapshot updates.
 - **Skipping plan mode for "quick" outputs:** A draft you skipped plan mode for is not a Koine-OS output. It is a chat. Either commit to the loop or commit to the chat. do not pretend a chat was a loop.
 - **Using sub-agents without temp files:** Sub-agents that return output to the parent will blow the parent's context window at roughly three agents. Always write to files; return only pointers.
 
