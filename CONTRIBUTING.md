@@ -32,8 +32,8 @@ working version, not through external PRs. That means:
 
 - PRs for typos, broken links, and obvious formatting errors will
   usually be merged.
-- PRs for substantive changes — new reviewers, new method documents, new
-  worked examples, restructured directories, new dependencies — will
+- PRs for substantive changes (new reviewers, new method documents, new
+  worked examples, restructured directories, new dependencies) will
   usually be closed with thanks and a suggestion to fork.
 
 If you want to evolve the pack for your own context, fork it. That is

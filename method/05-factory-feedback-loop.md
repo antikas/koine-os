@@ -17,7 +17,7 @@ aliases:
 
 The factory improves itself from real use. Stage 5 is the mechanism by which patterns discovered in a running instance flow back into the core, so that every subsequent instance benefits from what the previous instance learned.
 
-Most team OS efforts stop paying attention here. The instance is shipped, the team is using it, the factory goes idle. Without Stage 5, the factory is a one-shot artefact rather than a compounding asset. Stage 5 is the stage that distinguishes a factory from a template, and it is the easiest stage to skip.
+Most team OS efforts stop paying attention here. The instance is shipped, the team is using it, the factory goes idle. Without Stage 5, the factory becomes a one-shot artefact; nothing it produces accumulates. Stage 5 is the stage that distinguishes a factory from a template, and it is the easiest stage to skip.
 
 ## Inputs
 

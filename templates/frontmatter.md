@@ -154,7 +154,7 @@ related:
 source_url: https://www.aakashg.com/hannah-stulberg-podcast/
 author: Hannah Stulberg
 captured: 2026-04-10
-captured_by: Mnemon
+captured_by: <agent-name-or-team-member>
 status: raw-source
 ---
 ```

@@ -76,7 +76,7 @@ aliases:
 - [ ] Is there at least one entry per week of activity in the last 4 weeks?
 - [ ] Are past entries append-only (git log shows no edits to historical entries)?
 - [ ] Do entries use delta notation for file changes?
-- [ ] Do entries capture significant activity rather than trivia?
+- [ ] Do entries capture significant activity, not trivia?
 
 **In use if:** daily log is current, append-only, and substantive.
 
@@ -124,7 +124,7 @@ aliases:
 (This check overlaps with the ownership-and-forcing-function reviewer. Run a lighter version here.)
 
 - [ ] Is there a forcing function for each of disciplines 1-9?
-- [ ] Are the triggers codified rather than left to good intentions?
+- [ ] Are the triggers codified, not left to good intentions?
 - [ ] Is there evidence the forcing functions have fired recently?
 
 **In use if:** forcing functions exist for the disciplines and have fired at least once in the relevant cadence.

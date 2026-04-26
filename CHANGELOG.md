@@ -17,6 +17,6 @@ Private development toward the first public snapshot, `v2026.04`.
   plus the dog-food scaffolding (`plans/`, `daily/`, `learnings/`,
   `status/`, `archive/`, `sources/`).
 
-## v2026.04 — first public snapshot
+## v2026.04: first public snapshot
 
 Not yet released.

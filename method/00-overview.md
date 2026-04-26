@@ -86,3 +86,14 @@ The method has explicit stop points at the end of each stage. Do not proceed wit
 ## Runtime and domain neutrality
 
 The method itself is runtime-neutral (Claude Code, Copilot, future runtimes) and domain-neutral (PM, architecture, data, legal, research, ops, anything). Domain-specific content lives in instances and worked examples, never in the core method.
+
+### Two layers, two strictness levels
+
+The runtime-neutrality rule applies in two layers, with different strictness:
+
+- **Architectural neutrality (strict):** every method document, neutral prompt, neutral reviewer, and template must be functional on any supported runtime. A reader following the pack on Claude Code and a reader following it on Copilot reach the same artefacts via different mechanics. Templates in particular are runtime-neutral because adopters copy them; an adopter on Copilot must not inherit Claude-Code-shaped placeholders.
+- **Editorial colour (relaxed):** worked examples drawn from the author's lived practice are written in the runtime the author actually uses (Claude Code). The category covers the `/session-end` example in `method/knowledge-discipline.md` and the vault-instance pattern in `method/04-forcing-function-handoff.md`. Both are concrete demonstrations of the principle in the author's lived setup. They are not runtime canonicality; they are a practitioner showing their working. An adopter on Copilot reading these examples sees the *shape* of the discipline, then translates into Copilot mechanics via the adapter.
+
+If a reader needs the runtime-neutral form of any author-vault example, the relevant Copilot construction lives in `adapters/copilot/`. If a reader is unsure whether something is architectural or editorial, the test is: would copying this verbatim into a Copilot instance work? If yes, it is architectural and must be neutral. If no, it is editorial and Claude Code colour is allowed.
+
+The two-layer rule is enforced asymmetrically in the runtime-neutrality reviewer's checks. The reviewer FAILs on template leaks (architectural surface) and PASSes on author-vault worked examples in method and reviewer prose (editorial surface), provided the worked examples are recognisable as such.

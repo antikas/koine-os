@@ -26,10 +26,10 @@ Before archaeology begins, the pack-builder spends the opening conversation on p
 1. **Audience.** Who is this pack for? Forward-looking early adopters, or fully-onboarded team members? A single team, or a team-of-teams?
 2. **Honest current state.** What is true about how the audience works today, before the pack arrives? No marketing language. The pack must not read as if the audience is already further along than it is.
 3. **The invitation.** What is the pack inviting the audience to try? Stated as practitioner-to-practitioner, not institution-to-employee.
-4. **Stewardship.** Who maintains this pack, and how openly is that named? If the steward is a person rather than a function, say so.
-5. **Explicitly not claimed.** What institutional backing, mandate, or function is the pack not claiming? Most overclaim happens by silence rather than by assertion; naming the not-claimed prevents drift.
+4. **Stewardship.** Who maintains this pack, and how openly is that named? If the steward is a person, name them. If it is a function, name that.
+5. **Explicitly not claimed.** What institutional backing, mandate, or function is the pack not claiming? Most overclaim happens by silence; the speaker leaves the field unmarked and the reader fills in the maximum claim.
 
-The gate exists because the second derivative pack iterated through four positioning framings before any skill was specified. The iteration was the highest-leverage hour of the build. Future packs run the gate first; the archaeology interview begins after positioning is locked.
+The gate exists because the second derivative pack iterated through four positioning framings before any skill was specified. Every skill specified before that positioning landed had to be revisited once it did, so locking positioning first saved the rework. Future packs run the gate first; the archaeology interview begins after positioning is locked.
 
 ## Optional principles declaration (added 2026-04-13)
 

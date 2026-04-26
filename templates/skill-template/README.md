@@ -18,14 +18,18 @@ Every skill in a Koine-OS derivative pack is constructed from six files. The pat
 
 For a skill named `<skill-name>`:
 
-1. **`prompts/generators/<skill-name>.md`** — neutral generator prompt. Runtime-agnostic. Carries the specification (inputs, transformation, output shape, verification criteria, halting rules).
-2. **`prompts/reviewers/<skill-name>-reviewer.md`** — neutral Tier 2 reviewer prompt. Runtime-agnostic. Carries the per-skill quality bar.
-3. **`templates/<skill-name>.md`** — artefact template. Frontmatter schema and section structure for the artefact the skill produces.
-4. **`.github/prompts/<skill-name>.prompt.md`** — Copilot adapter wrapper for the generator. Thin reference to the neutral source.
-5. **`.github/prompts/<skill-name>-reviewer.prompt.md`** — Copilot adapter wrapper for the reviewer. Thin reference to the neutral source.
-6. **`worked-examples/<skill-name>.md`** — end-to-end worked example. Demonstrates the skill on a representative case with a full Koine Loop pass.
+1. **`prompts/generators/<skill-name>.md`**, neutral generator prompt. Runtime-agnostic. Carries the specification (inputs, transformation, output shape, verification criteria, halting rules).
+2. **`prompts/reviewers/<skill-name>-reviewer.md`**, neutral Tier 2 reviewer prompt. Runtime-agnostic. Carries the per-skill quality bar.
+3. **`templates/<skill-name>.md`**, artefact template. Frontmatter schema and section structure for the artefact the skill produces.
+4. **Generator adapter wrapper.** Thin reference to the neutral source. Path depends on the runtime:
+   - Claude Code: `.claude/skills/<skill-name>.md`
+   - Copilot: `.github/prompts/<skill-name>.prompt.md`
+5. **Reviewer adapter wrapper.** Thin reference to the neutral source. Path depends on the runtime:
+   - Claude Code: `.claude/skills/<skill-name>-reviewer.md`
+   - Copilot: `.github/prompts/<skill-name>-reviewer.prompt.md`
+6. **`worked-examples/<skill-name>.md`**, end-to-end worked example. Demonstrates the skill on a representative case with a full Koine Loop pass.
 
-The Claude Code adapter has its own wrapper convention; consult `adapters/claude-code/` for the pattern. A pack supporting both runtimes ships both adapter wrappers.
+A pack supporting both runtimes ships both adapter wrappers (items 4 and 5 expand to two files each, one per runtime). A pack supporting one runtime ships only that runtime's wrappers. Consult `adapters/claude-code/` and `adapters/copilot/` for runtime-specific wrapping patterns.
 
 ## Why this shape
 

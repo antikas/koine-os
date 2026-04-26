@@ -92,7 +92,7 @@ The voice Koine-OS documents should use is the voice of Georgios's published wor
 - **Understated confidence:** Strong claims with no hedging, but also no theatrical emphasis. *"The pack refuses to produce more than five skills"* not *"The pack absolutely will not under any circumstances..."*.
 - **Concrete nouns over abstract ones:** *"A PM team's artefact map"* over *"a team's productivity structure"*.
 - **Lived experience as implicit authority:** *"I have been running this on myself for years"* once, not repeatedly.
-- **Acknowledged limits and uncertainty where real:** *"I do not know this team's dbt adoption well enough"* rather than pretending to know.
+- **Acknowledged limits and uncertainty where real:** *"I do not know this team's dbt adoption well enough"* instead of pretending to know.
 
 **Consultant-speak markers that SHOULD NOT appear:**
 

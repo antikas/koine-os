@@ -129,5 +129,5 @@ Future readers scan status markers to find the handoff state at day's end.
 ## Related files
 
 - `method/knowledge-discipline.md`: discipline 5 (append-only daily log)
-- `learnings/delta-notation.md` (in the author's vault). the canonical source for delta notation convention
+- `method/knowledge-discipline.md` discipline 3: the canonical source for delta notation convention in this pack
 - `prompts/reviewers/knowledge-discipline-reviewer.md`: the Tier 1 reviewer that audits daily logs

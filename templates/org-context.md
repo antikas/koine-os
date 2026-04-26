@@ -23,9 +23,9 @@ This file declares the current organisational structure relevant to this instanc
 
 Fill in the team that owns this instance.
 
-- **Team name:** *e.g. Data and AI Architecture*
-- **Team purpose (one line):** *e.g. owns the architecture practice for the data and AI platform*
-- **Your role:** *e.g. Principal Architect*
+- **Team name:** *e.g. `<your team's name, however your org refers to it>`*
+- **Team purpose (one line):** *e.g. `<one line stating the team's reason to exist>`*
+- **Your role:** *e.g. `<your role title, lab lead, tech lead, principal practitioner, senior PM, or whatever fits>`*
 - **Primary consumers:** *teams that consume this team's outputs*
 - **Primary upstream producers:** *teams whose outputs this team depends on*
 
@@ -35,33 +35,36 @@ List the teams the owning team most often interacts with: upstream producers, do
 
 | Team name | Relationship | Team purpose (one line) |
 |-----------|--------------|--------------------------|
-| *e.g. Platform Operations* | Upstream producer | *owns the underlying platform infrastructure* |
-| *e.g. Insurance Engineering* | Downstream consumer | *consumes architecture guidance for insurance products* |
+| *Upstream team A* | Upstream producer | *what they produce that flows into your work* |
+| *Downstream team B* | Downstream consumer | *what they consume from your work* |
+| *Peer team C* | Peer | *adjacent practice, occasional collaborator* |
 
 ## External counterparties (if relevant)
 
 Internal customers, business platforms, vendors, regulators, or other named entities the pack's artefacts reference.
 
-- *e.g. Retail Banking platform team*
-- *e.g. Group Risk*
+- *Customer-facing team or function relevant to the pack's outputs*
+- *Central or shared-services function the pack interacts with*
+- *Regulator, auditor, or compliance contact, if applicable*
 
 ## Governance forums
 
-Where material decisions, escalations, and upward updates land.
+Where material decisions, escalations, and upward updates land. Pick the cadences and forum names that exist in your org; do not invent forums for the pack.
 
-- *e.g. Architecture Review Board, monthly*
-- *e.g. Steering Committee, quarterly*
+- *A peer-level review forum, monthly or sprint cadence*
+- *An upward-facing steering forum, quarterly or as-needed*
 
 ## Systems of record
 
-The systems the pack's artefacts reference but do not replace.
+The systems the pack's artefacts reference but do not replace. List the ones an adopter actually uses; the examples below are common but not prescriptive.
 
-- *e.g. Jira for ticket tracking*
-- *e.g. ServiceNow for incidents*
-- *e.g. Confluence for long-form documentation*
+- *Ticketing or work-tracking system*
+- *Long-form documentation system*
+- *Incident or change management system, if relevant*
 
 ## Notes
 
 - This file is intentionally template content on first install. Edit it before running any skill.
+- The example placeholders above are deliberately generic. They illustrate the shape of each section without implying any specific industry, employer, or org type. An adopter in any industry (asset management, retail, healthcare, manufacturing, public sector, research, etc.) replaces them with concrete values from their own context.
 - The org-neutrality reviewer scans for hardcoded team names outside this file; if a team needs to be referenced in a skill, abstract the reference and put the concrete name here.
 - Regardless of which employer or organisation this instance serves, this file is still the right mechanism. Repurpose the headings to match your context.

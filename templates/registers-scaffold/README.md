@@ -18,8 +18,8 @@ Per-instance scaffold for the findability-by-register convention.
 
 A `registers/` directory at the instance root with one subfolder per artefact class produced by the pack. Each subfolder contains:
 
-- `CONVENTION.md` — the schema for entries in this register (required frontmatter fields, naming pattern, supersession rules)
-- `index.md` — the listing, grouped by status or chronologically, with a one-line pointer per entry
+- `CONVENTION.md`, the schema for entries in this register (required frontmatter fields, naming pattern, supersession rules)
+- `index.md`, the listing, grouped by status or chronologically, with a one-line pointer per entry
 - Individual entry files named `YYYY-MM-DD-<slug>.md`
 
 A pack-level `registers/README.md` explains the convention to adopters.
@@ -40,9 +40,9 @@ Registers do not replace systems of record. They make systems of record findable
 ## Files in this template folder
 
 - `README.md` (this file)
-- `register-readme-template.md` — copy to `registers/README.md` in your instance, edit the artefact-class table
-- `convention-template.md` — copy to `registers/<class>/CONVENTION.md` per artefact class, fill in the schema
-- `index-template.md` — copy to `registers/<class>/index.md` per artefact class
+- `register-readme-template.md`, copy to `registers/README.md` in your instance, edit the artefact-class table
+- `convention-template.md`, copy to `registers/<class>/CONVENTION.md` per artefact class, fill in the schema
+- `index-template.md`, copy to `registers/<class>/index.md` per artefact class
 
 ## Skill integration
 

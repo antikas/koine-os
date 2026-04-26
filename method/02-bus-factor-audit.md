@@ -58,7 +58,7 @@ The 5-minute navigability test in Stage 3 should include at least one agent-cons
 - Early-stage instances where the team has no agent consumers yet and no plan to add them
 - Domain-specific instances (legal, HR, operations) where content is exclusively human-consumed
 
-The two-pass pattern was lifted from the vault n=1 Phase 1.5 audit, which is the first instance to formalise it. It is a generalisation from practice rather than a theoretical addition.
+The two-pass pattern was lifted from the vault n=1 Phase 1.5 audit, which is the first instance to formalise it. It comes from practice, not theory.
 
 ## Inputs
 
