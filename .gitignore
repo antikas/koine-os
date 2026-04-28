@@ -1,0 +1,15 @@
+# Claude Code local settings (contain permissions config and runtime state — never commit)
+# Pattern from ~/knowledge/vault-setup/gitignore-claude.snippet.
+# Project-scoped .claude/skills/, .claude/commands/, .claude/agents/, .claude/hooks/ ARE tracked.
+.claude/settings.json
+.claude/settings.local.json
+
+# Source binaries belong in the vault inbox, not in this repo.
+# Pattern from ~/knowledge/learnings/binary-sources-belong-in-vault.md.
+sources/*.pdf
+sources/*.pptx
+sources/*.docx
+sources/*.mp3
+sources/*.mp4
+sources/*.wav
+sources/images/
