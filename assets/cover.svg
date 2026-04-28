@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#14242F"/>
+    </marker>
+  </defs>
+
+  <rect width="1280" height="640" fill="#FAF7F0"/>
+
+  <!-- pentagon arrows: prompt -> create -> review -> adjust -> ship -> (next prompt) -->
+  <g stroke="#14242F" stroke-width="1.6" fill="none" marker-end="url(#arrow)">
+    <line x1="657.8" y1="102.9" x2="841.2" y2="236.1"/>
+    <line x1="852.2" y1="269.9" x2="781.8" y2="485.1"/>
+    <line x1="753" y1="506" x2="527" y2="506"/>
+    <line x1="498.2" y1="485.1" x2="427.8" y2="269.9"/>
+    <line x1="438.8" y1="236.1" x2="622.2" y2="102.9"/>
+  </g>
+
+  <!-- node circles -->
+  <g fill="#FAF7F0" stroke="#14242F" stroke-width="1.6">
+    <circle cx="640" cy="90" r="6"/>
+    <circle cx="859" cy="249" r="6"/>
+    <circle cx="775" cy="506" r="6"/>
+    <circle cx="505" cy="506" r="6"/>
+    <circle cx="421" cy="249" r="6"/>
+  </g>
+
+  <!-- node labels, radially outward, small caps -->
+  <g font-family="Inter, system-ui, -apple-system, sans-serif" font-size="16" fill="#14242F" letter-spacing="3" font-weight="500">
+    <text x="640" y="62" text-anchor="middle">PROMPT</text>
+    <text x="884" y="245" text-anchor="start">CREATE</text>
+    <text x="792" y="535" text-anchor="start">REVIEW</text>
+    <text x="488" y="535" text-anchor="end">ADJUST</text>
+    <text x="396" y="245" text-anchor="end">SHIP</text>
+  </g>
+
+  <!-- centre wordmark -->
+  <text x="640" y="335" font-family="Georgia, 'Times New Roman', serif" font-size="118" font-style="italic" text-anchor="middle" fill="#14242F" letter-spacing="-1">κοινή</text>
+
+  <!-- subline -->
+  <text x="640" y="385" font-family="Inter, system-ui, sans-serif" font-size="11" text-anchor="middle" fill="#6B7785" letter-spacing="6" font-weight="500">KOINE-OS · OPERATING RHYTHM</text>
+</svg>
