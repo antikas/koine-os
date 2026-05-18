@@ -51,9 +51,9 @@ This is a pack, not a product. There is nothing to install and nothing to host. 
 
 Two readerships, in mind from the first line of every document.
 
-**If you are a senior engineer or architect** — comfortable in repos, already using Claude Code or Copilot — you can read this pack as a working operating system you fork into your own team's repo. Many of the disciplines (single-source-of-truth, archive-not-delete, frontmatter conventions, INDEX drill-down) will look familiar from your own engineering practice. The pack saves the effort of re-deriving them and adds the AI-specific layers (generator-reviewer pairing, the Koine Loop, the eleven knowledge disciplines).
+**If you are a senior engineer or architect (the type that designs systems, not buildings)** — comfortable in repos, already using Claude Code or Copilot — you can read this pack as a working operating system you fork into your own team's repo. Many of the disciplines (single-source-of-truth, archive-not-delete, frontmatter conventions, INDEX drill-down) will look familiar from your own engineering practice. The pack saves the effort of re-deriving them and adds the AI-specific layers (generator-reviewer pairing, the Koine Loop, the eleven knowledge disciplines).
 
-**If you are a product owner, teacher, architect, researcher, or any non-engineer knowledge worker** — comfortable in markdown, less comfortable in terminals — you can read this pack to understand whether AI augmentation as a team practice is something your team should adopt. You will need an engineering collaborator to wire the runtime adapters in, but the decision of whether to adopt the method is yours, not theirs.
+**If you are a product owner, teacher, architect (the type that designs buildings, not systems), researcher, or any non-engineer knowledge worker** — comfortable in markdown, less comfortable in terminals — you can read this pack to understand whether AI augmentation as a team practice is something your team should adopt. You will need an engineering collaborator to wire the runtime adapters in, but the decision of whether to adopt the method is yours, not theirs.
 
 You will not find this pack a fit if:
 
