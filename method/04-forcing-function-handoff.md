@@ -21,13 +21,13 @@ Stage 4 picks the forcing function, wires it into the team's existing rituals, h
 
 ## Cascading forcing functions
 
-A single forcing function can enforce multiple disciplines per firing. This pattern emerged from the vault n=1 instance, where the `/session-end` ritual was found to enforce four disciplines in a single trigger: delta notation (the commit message format), append-only daily log (the log entry), status dashboard updates (when volatile state changed), and forcing functions themselves (by being the self-reinforcing ritual at the centre of the pattern).
+A single forcing function can enforce multiple disciplines per firing. This pattern emerged from a single-practitioner instance, where the per-session close ritual was found to enforce four disciplines in a single trigger: delta notation (the commit message format), append-only daily log (the log entry), status dashboard updates (when volatile state changed), and forcing functions themselves (by being the self-reinforcing ritual at the centre of the pattern).
 
 When selecting the primary forcing function, look for **cascade potential**. A ritual that enforces one discipline is useful; a ritual that enforces four in a single firing is load-bearing. The primary forcing function should be a cascade, not a single-purpose trigger, because cascades survive better: if the team remembers the ritual, they automatically execute four disciplines, not one.
 
 Examples of cascading forcing functions from different domains:
 
-- **Per-session close (vault pattern)**: the session-end ritual enforces commit format, log append, dashboard update, and ownership. Four disciplines per firing.
+- **Per-session close (single-practitioner pattern)**: this close ritual enforces commit format, log append, dashboard update, and ownership. Four disciplines per firing.
 - **Per-feature ship (Stulberg's pattern)**: the ship-gate ritual enforces documentation update, context refresh, decision capture, and forcing function discipline. Four disciplines per firing.
 - **Per-PR merge (engineering team pattern)**: the merge gate enforces code review, test coverage, architecture decision record update if applicable, and documentation update. Three to four disciplines per firing.
 - **Per-quarterly review (architecture team pattern)**: the review ritual enforces ADR sweep, technology lifecycle reconciliation, pattern catalogue refresh, principle validation, and gap report review. Five disciplines per firing.
@@ -40,7 +40,7 @@ A cascading forcing function is preferable to a set of single-purpose forcing fu
 
 The implication for Stage 4 selection: do not pick the first ritual that enforces one discipline. Look for the ritual that enforces the most disciplines per firing, and make that the primary. Fill remaining gaps with secondary forcing functions, explicitly accepting that some disciplines (such as intent-readiness separation, which needs its own governance ritual) may need dedicated triggers because they cannot be cascaded over an existing ritual.
 
-This pattern was lifted from the vault n=1 audit, which is the first instance to formalise it.
+This pattern was lifted from the single-practitioner reference audit, which is the first instance to formalise it.
 
 ## Inputs
 

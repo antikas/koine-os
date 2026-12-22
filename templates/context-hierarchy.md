@@ -13,7 +13,7 @@ aliases:
 
 # Context Hierarchy: `<TEAM NAME>`
 
-**Runtime:** `<Claude Code | Copilot>`
+**Runtime:** `<Claude Code | Codex | Antigravity | Copilot>`
 **Produced:** `<YYYY-MM-DD>`
 **5-minute navigability test:** `<pending | pass | fail>`
 
@@ -23,9 +23,14 @@ Progressive loading. The root context is thin, only what every session needs. De
 
 ## Root context
 
-**Path:**
-- Claude Code: `CLAUDE.md` at the instance root
-- Copilot: `.github/copilot-instructions.md`
+The root context is a runtime-neutral `AGENTS.md` at the repository or instance root, following `method/instruction-inheritance.md`. Each runtime connects to it through a thin pointer:
+
+**Paths:**
+- Shared root: `AGENTS.md` at the instance root
+- Claude Code: thin `CLAUDE.md` at the instance root importing `@AGENTS.md`
+- Codex: reads the project root `AGENTS.md` directly (paired with a session-start hook and global `AGENTS.md` router)
+- Antigravity: desktop app plugin `rules/AGENTS.md` or CLI `rules/<rule-file>.md` pointing to the core rules and the nearest project `AGENTS.md`
+- Copilot: `.github/copilot-instructions.md` referencing `AGENTS.md`
 
 **Maximum size:** ~60 lines of body content. If larger, content has leaked that belongs in a nested file.
 
@@ -49,6 +54,8 @@ Progressive loading. The root context is thin, only what every session needs. De
 
 **Paths:**
 - Claude Code: nested `CLAUDE.md` files in `<area>/` folders
+- Codex: nested `AGENTS.md` files in `<area>/` folders when a subtree has a genuine local scope
+- Antigravity: nearest project `AGENTS.md`
 - Copilot: `.github/instructions/<area>.instructions.md` with `applyTo:` globs
 
 **Required per file:**
@@ -89,5 +96,6 @@ Lifted from *Architecture as Context*. Pick three plausible queries a team membe
 
 - `method/03-minimum-viable-os.md`: the stage that produces this hierarchy
 - `method/knowledge-discipline.md`: disciplines 4 (frontmatter), 6 (INDEX drill-down), and 7 (status dashboard)
-- `adapters/claude-code/README.md` and `adapters/copilot/README.md`. runtime-specific mechanics
+- `method/instruction-inheritance.md`: four-layer instruction stack and shared `AGENTS.md` root
+- `adapters/claude-code/README.md`, `adapters/codex/README.md`, `adapters/antigravity/README.md`, and `adapters/copilot/README.md`: runtime-specific mechanics
 - `prompts/reviewers/context-architecture-reviewer.md`: the Tier 1 reviewer that runs the 5-minute test

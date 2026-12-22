@@ -36,7 +36,7 @@ Read these files in order if you want to follow the method's progression:
 
 1. [artefact-map.md](artefact-map.md), Stage 1 output. What the lab produces and who consumes it.
 2. [context-hierarchy.md](context-hierarchy.md), Stage 3 supporting artefact. The proposed Koine-OS context layout.
-3. [root-context/](root-context/), filled-in root context files for both runtimes.
+3. [root-context/](root-context/), filled-in root context files for the lab's four runtimes (shared `AGENTS.md` plus thin per-runtime shims).
 4. [nested-context/](nested-context/), filled-in nested instructions files scoped by team area.
 5. [candidate-skills/](candidate-skills/), five skills that would land in the MVO, each with generator and reviewer outlines.
 6. [forcing-function.md](forcing-function.md), Stage 4 output. The monthly platform governance meeting that cascades over three disciplines.

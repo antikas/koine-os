@@ -1,6 +1,6 @@
 ---
 name: Claude Code Skill Wrapper Template
-description: Canonical template for wrapping a Koine-OS neutral prompt as a Claude Code skill in .claude/skills/<name>.md
+description: Canonical template for wrapping a Koine-OS neutral prompt as a Claude Code skill in .claude/skills/<name>/SKILL.md
 type: template
 tags:
   - type/template
@@ -16,7 +16,7 @@ This template is dropped by the bootstrap skill (or manually by an instance owne
 
 ## The template
 
-Copy the block below into `.claude/skills/<name>.md`, replacing placeholders:
+Copy the block below into `.claude/skills/<name>/SKILL.md`, replacing placeholders (the folder name `<name>` equals the wrapper's frontmatter `name`):
 
 ```markdown
 ---
@@ -38,8 +38,8 @@ Thin Claude Code wrapper around a Koine-OS neutral prompt. The authoritative con
 When this skill is invoked (either by explicit `/skill-name` or by auto-invoke in plan mode):
 
 1. Read the source neutral prompt in full
-2. Confirm the invocation has the required inputs declared in the prompt's specification
-3. If inputs are missing, halt and ask the user to name them explicitly
+2. Resolve required inputs from the request, the approved plan and its authorised sources. Reuse supplied values. Ask only for a missing or conflicting required fact that affects the result. Leave optional gaps open and never invent evidence.
+3. Check the source prompt's conditions. Keep only the dependent step on hold until its requirements are met. Add no approval step in this wrapper.
 4. Apply the prompt's transformation against the inputs
 5. Write output to the declared output path (not to chat)
 6. Return a pointer to the output file, plus an invocation record for the plan file
@@ -59,7 +59,7 @@ This wrapper is versioned with its instance, not with the core. When the core is
 
 ## How the bootstrap skill uses this template
 
-During adapter creation and instance bootstrap, the bootstrap skill reads the koine-os snapshot's `prompts/` directory to discover every neutral prompt, reads each prompt's frontmatter, and emits one wrapper per prompt into the target instance's `.claude/skills/` directory using this template. The emission is mechanical: no human judgment required.
+During adapter creation and instance bootstrap, the bootstrap skill reads the koine-os snapshot's `prompts/` directory to discover every neutral prompt, reads each prompt's frontmatter, and emits one `.claude/skills/<name>/SKILL.md` folder per prompt into the target instance's `.claude/skills/` directory using this template, with `<name>` equal to the wrapper's frontmatter `name`. The emission is mechanical: no human judgment required.
 
 ## What the runtime-neutrality Tier 1 reviewer checks in wrappers
 

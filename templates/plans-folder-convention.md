@@ -43,7 +43,7 @@ plans/
 
 ## Plan file required sections
 
-Every `plan.md` has these nine sections (see `adapters/copilot/prompts/plan-first.prompt.md` for the full specification):
+Use the nine sections below for document loops with a generator and reviewers. For builds and method changes, state the agreed outcome, the decisions and the next work that can be verified. Routine reversible work does not require a document loop.
 
 1. Frontmatter (`name`, `description`, `type: plan`, `created`, `status`)
 2. Task. one paragraph
@@ -51,19 +51,20 @@ Every `plan.md` has these nine sections (see `adapters/copilot/prompts/plan-firs
 4. Inputs. named files and parameters, resolvable
 5. Reviewers. named Tier 1 and Tier 2 reviewers
 6. Output paths. draft path pattern + review path pattern + final promotion target
-7. Expected iterations. realistic integer 1-4
+7. Record an estimate and the approved round limit separately. Apply the project limit. The default for this pack is four rounds when no limit is specified. An estimate is not a stopping point.
 8. Risks and notes. brief
-9. Execution instructions. verbatim text telling the user how to run the plan
+9. Execution instructions. Record how to run or resume the loop and the scope of execution authority.
 
-A plan missing any section is malformed. The method reviewer flags it.
+In a document loop, recover missing details from the approved sources. The method reviewer flags any required information that remains missing.
 
 ## Lifecycle states of a plan folder
 
-- **`ready-for-execution`:** plan written, not yet run. Frontmatter `status: ready-for-execution`.
-- **`in-progress`:** execution has started, at least one draft and one review exist. Frontmatter `status: in-progress`.
-- **`converged`:** all reviewers have returned PASS on the latest draft. Frontmatter `status: complete`. `final.md` written.
+- **`ready-for-execution`** means written. Status alone grants no authority. Cite the relevant decision, who made it and the version and actions it covers in the existing record. A direct instruction can supply that evidence. Retain explicit team lead approval at stage boundaries.
+- **`in-progress`** covers execution, including a reviewed draft awaiting a separate promotion decision. Record the verdict, draft version and pending action. Check the approved version before promotion.
+- **`converged`** means all required reviewers passed the same draft. Keep any separate acceptance or promotion decision visible until it is settled.
 - **`promoted`:** final content has been copied to its permanent home outside `plans/`. Folder is frozen; no further edits.
-- **`abandoned`:** loop exceeded expected iterations without converging, or the task was abandoned mid-flight. Frontmatter `status: abandoned`, reason documented.
+- **`incomplete`** records unresolved findings at the approved round limit. Do not promote the draft.
+- **`abandoned`** means the owner has ended the effort. Record why.
 
 ## Retention
 

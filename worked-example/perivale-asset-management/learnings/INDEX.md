@@ -26,4 +26,4 @@ The lab's rule: a learning gets written when something surfaces that applies to 
 ## Related files
 
 - [../forcing-function.md](../forcing-function.md), where the handoff convention is declared
-- [../../../method/knowledge-discipline.md](../../../method/knowledge-discipline.md), discipline 8 (learnings as first-class content) — pack-side
+- [../../../method/knowledge-discipline.md](../../../method/knowledge-discipline.md), discipline 8 (learnings as first-class content), pack-side

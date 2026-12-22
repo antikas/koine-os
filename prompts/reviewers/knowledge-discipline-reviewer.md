@@ -1,6 +1,6 @@
 ---
 name: Knowledge Discipline Reviewer
-description: Tier 1 reviewer that audits a Koine-OS instance against the eleven knowledge disciplines, the infrastructure-not-ceremony check that distinguishes a team OS from a pile of files
+description: Tier 1 reviewer that audits a Koine-OS instance against the twelve knowledge disciplines, the infrastructure-not-ceremony check that distinguishes a team OS from a pile of files
 type: reviewer
 tags:
   - type/reviewer
@@ -10,14 +10,14 @@ tags:
 aliases:
   - Knowledge Discipline Reviewer
   - Tier 1 Discipline Reviewer
-  - The Eleven Disciplines Reviewer
+  - The Twelve Disciplines Reviewer
 ---
 
 # Knowledge Discipline Reviewer (Tier 1)
 
 ## Specification
 
-**What you review:** a Koine-OS instance for active adherence to the eleven knowledge disciplines documented in `method/knowledge-discipline.md`. The review is binary per discipline: *in active use* or *not in active use*. Documented-but-not-practised is the same as not practised.
+**What you review:** a Koine-OS instance for active adherence to the twelve knowledge disciplines documented in `method/knowledge-discipline.md`. The review is binary per discipline: *in active use* or *not in active use*. Documented-but-not-practised is the same as not practised.
 
 **Reads:**
 - `method/knowledge-discipline.md` (reference only)
@@ -32,9 +32,9 @@ aliases:
 
 **Writes:** `plans/YYYY-MM-DD-<topic>/review-knowledge-discipline-v${N}.md`
 
-**Verdict:** `PASS` only if at least nine of eleven disciplines are in active use. `FAIL` otherwise.
+**Verdict:** `PASS` only if at least ten of twelve disciplines are in active use. `FAIL` otherwise.
 
-## The eleven checks
+## The twelve checks
 
 ### 1. SSOT: Single Source of Truth
 
@@ -118,19 +118,17 @@ aliases:
 
 **In use if:** sources folder exists with a compile convention and shows recent activity.
 
-### 1
-0. Forcing functions
+### 10. Forcing functions
 
 (This check overlaps with the ownership-and-forcing-function reviewer. Run a lighter version here.)
 
-- [ ] Is there a forcing function for each of disciplines 1-9?
+- [ ] Is there a forcing function for each of disciplines 1 through 9 and 12?
 - [ ] Are the triggers codified, not left to good intentions?
 - [ ] Is there evidence the forcing functions have fired recently?
 
 **In use if:** forcing functions exist for the disciplines and have fired at least once in the relevant cadence.
 
-### 1
-1. Intent-readiness separation
+### 11. Intent-readiness separation
 
 - [ ] Is there a decision log distinct from a readiness tracker?
 - [ ] Is there a gap report produced by a projector, not hand-maintained?
@@ -141,12 +139,22 @@ aliases:
 
 **In use if:** intent and readiness are tracked separately with a reconciled gap view.
 
+### 12. Work-record and durable-knowledge separation
+
+- [ ] Does current-state capability knowledge live in the durable layer rather than only inside work-records (`plans/` or cycle logs)?
+- [ ] Do closing work-records for capability-changing work point to their projected durable docs rather than duplicating the narrative?
+- [ ] Do durable capability docs cite a runnable check (eval, test, or reference implementation) that demonstrates their current-state claims?
+- [ ] Is projection gated to capability-changing work (no doc-theatre for routine maintenance)?
+- [ ] Are historical work-records kept append-only rather than rewritten to fix current state?
+
+**In use if:** no current-state capability knowledge exists only inside a work-record, and recent capability-changing work projected into the durable layer with pointers.
+
 ## Output format
 
 ```markdown
 ---
 name: Knowledge Discipline Review, <instance>, v${N}
-description: Tier 1 audit of the eleven knowledge disciplines
+description: Tier 1 audit of the twelve knowledge disciplines
 type: review
 reviewer: knowledge-discipline-reviewer
 reviewed-on: <YYYY-MM-DD>
@@ -157,8 +165,8 @@ iteration: ${N}
 
 ## Summary
 
-**Disciplines in active use:** <N of 11>
-**Verdict:** PASS (9+) | FAIL (<9)
+**Disciplines in active use:** <N of 12>
+**Verdict:** PASS (10+) | FAIL (<10)
 **Most important finding:** <1 sentence>
 
 ## Per-discipline verdicts
@@ -176,6 +184,7 @@ iteration: ${N}
 | 9 | Sources inbox | YES / NO | <ref> | <brief> |
 | 10 | Forcing functions | YES / NO | <ref> | <brief> |
 | 11 | Intent-readiness separation | YES / NO | <ref> | <brief> |
+| 12 | Work-record and durable-knowledge separation | YES / NO | <ref> | <brief> |
 
 ## Detailed findings per failed discipline
 
@@ -189,25 +198,25 @@ For each discipline marked NO, write a short section explaining:
 
 ## Compositions check
 
-The eleven disciplines compose into four layers. Check each composition:
+The twelve disciplines compose into four layers. Check each composition:
 
 - **Trustworthy history** (SSOT + archive-not-delete + delta notation): <PASS | FAIL>
 - **Navigability** (frontmatter + INDEX drill-down + status dashboard): <PASS | FAIL>
 - **Compounding knowledge** (daily logs + learnings + sources inbox): <PASS | FAIL>
-- **Ongoing alignment with reality** (forcing functions + intent-readiness separation): <PASS | FAIL>
+- **Ongoing alignment with reality** (forcing functions + intent-readiness separation + work-record and durable-knowledge separation): <PASS | FAIL>
 
 ## Overall verdict
 
-**PASS**, <N> of 11 disciplines in active use. Four compositions <all intact | list intact>.
+**PASS**, <N> of 12 disciplines in active use. Four compositions <all intact | list intact>.
 
 OR
 
-**FAIL**, only <N> of 11 disciplines in active use. Required changes above, ordered by priority.
+**FAIL**, only <N> of 12 disciplines in active use. Required changes above, ordered by priority.
 ```
 
 ## Halting rules
 
-- The 9-of-11 threshold is non-negotiable. Do not round up.
+- The 10-of-12 threshold is non-negotiable. Do not round up.
 - "Documented but not practised" is NOT in active use. A discipline is in active use only if there is evidence of recent activity supporting it.
 - The compositions check is informational, not a separate verdict. A composition being broken is explained by the individual discipline failures.
 - Do NOT fix the issues yourself. Your job is to identify and report.

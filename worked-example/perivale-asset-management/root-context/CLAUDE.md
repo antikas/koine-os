@@ -2,4 +2,4 @@
 
 @AGENTS.md
 
-Use Claude Code skills and commands as execution aids. Keep the fictional instance context in `AGENTS.md`.
+Use Claude Code skills and commands as execution aids. Keep the shared fictional instance context in `AGENTS.md` for all four runtimes.

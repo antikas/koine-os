@@ -25,6 +25,8 @@ The entry-point prompt for a new adopter is [bootstrap-interview.md](bootstrap-i
 - [lifecycle-state-tracker.md](lifecycle-state-tracker.md), Stage 4 generator: maintain a state machine for any tracked artefact class
 - [readiness-projector.md](readiness-projector.md), supporting generator: project readiness state forward from current evidence
 - [extract-learning.md](extract-learning.md), Stage 5 generator: scan the last four weeks of plans and learnings for generic patterns
+- [compile-source.md](compile-source.md), Discipline 9 reference implementation: read raw material from an instance's sources inbox, propose refined artefacts with provenance, register them in the nearest INDEX, archive the source on apply
+- [capability-project.md](capability-project.md), Discipline 12 generator: project durable current-state capability documentation out of a closing work-record and link the work-record to it
 
 ## Reviewers
 
@@ -33,4 +35,6 @@ Every generator pairs with one or more reviewers, per the Koine Loop convention.
 ## Wrapping
 
 For Claude Code: see [../adapters/claude-code/README.md](../adapters/claude-code/README.md).
+For Codex: see [../adapters/codex/README.md](../adapters/codex/README.md).
+For Antigravity: see [../adapters/antigravity/README.md](../adapters/antigravity/README.md).
 For GitHub Copilot: see [../adapters/copilot/README.md](../adapters/copilot/README.md).

@@ -21,7 +21,7 @@ Stage 2 converts the artefact map from Stage 1 into a prioritised list of tacit-
 
 ## Two-pass audit for multi-consumer instances
 
-The standard Stage 2 audit assumes the team's consumers are human team members. Many real instances have mixed consumers: human team members plus AI agents (Claude Code, Copilot in agent mode, autonomous builders, or coding agents loading vault content as context for related repos). The vault n=1 reference instance surfaced this pattern, and it generalises.
+The standard Stage 2 audit assumes the team's consumers are human team members. Many real instances have mixed consumers: human team members plus AI agents (Claude Code, Copilot in agent mode, autonomous builders, or coding agents loading knowledge-base content as context for related repos). The single-practitioner reference instance surfaced this pattern, and it generalises.
 
 When an instance has agent consumers (which includes every instance that uses Koine-OS itself, every instance whose content is loaded by coding agents in development repos, and every instance where *Architecture as Context* style dual-audience artefacts are in scope), run the bus-factor audit in two passes.
 
@@ -49,7 +49,7 @@ The 5-minute navigability test in Stage 3 should include at least one agent-cons
 
 **When to run the two-pass version:**
 
-- Any instance where agents directly consume vault or team-OS content (the vault n=1 case is universal; derivative pack instances will also have this)
+- Any instance where agents directly consume knowledge-base or team-OS content (the single-practitioner reference case is universal; derivative pack instances will also have this)
 - Any instance where the team produces content explicitly designed for dual human and agent consumption (architecture as context artefacts, published technical content, reusable patterns)
 - Any instance where the team uses a significant number of AI-authored artefacts and wants to audit whether agents can re-read their own work
 
@@ -58,7 +58,7 @@ The 5-minute navigability test in Stage 3 should include at least one agent-cons
 - Early-stage instances where the team has no agent consumers yet and no plan to add them
 - Domain-specific instances (legal, HR, operations) where content is exclusively human-consumed
 
-The two-pass pattern was lifted from the vault n=1 audit, which is the first instance to formalise it. It comes from practice, not theory.
+The two-pass pattern was lifted from the single-practitioner reference audit, which is the first instance to formalise it. It comes from practice, not theory.
 
 ## Inputs
 

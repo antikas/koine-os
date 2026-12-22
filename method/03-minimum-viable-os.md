@@ -24,7 +24,7 @@ The temptation at this stage is enormous. The artefact map and bus-factor list b
 
 - The ranked bus-factor gap list from Stage 2
 - The artefact map from Stage 1
-- The team's runtime environment (Claude Code, Copilot in VS Code, or both)
+- The team's runtime environment (Claude Code, Codex, Antigravity, Copilot in VS Code, or a mix)
 - The five Tier 1 reviewers from the core, available to audit the MVO before ship
 
 ## Activities
@@ -39,7 +39,7 @@ The temptation at this stage is enormous. The artefact map and bus-factor list b
    - What is runtime-loaded at invocation time?
    - Does the 5-minute navigability test pass: starting from any entry point, can a newcomer or AI agent reach the relevant guidance for their task in under five minutes?
 4. **Assign ownership to each skill area:** Every skill has a named owner. a person, not a role. who is accountable for keeping it current.
-5. **Wire through the adapter:** Claude Code adapter for Claude Code runtimes, Copilot adapter for Copilot runtimes. Dual-runtime teams wire both.
+5. **Wire through the adapter:** Wire each runtime through its matching adapter (Claude Code, Codex, Antigravity, or Copilot). Multi-runtime teams share one root `AGENTS.md` and wire each active runtime through its adapter.
 
 6. **Dog-food the MVO on the team's real work for one week** before declaring it shipped. An MVO that has never been invoked on real work is speculation, not a minimum viable anything.
 
@@ -48,7 +48,7 @@ The temptation at this stage is enormous. The artefact map and bus-factor list b
 ## Outputs
 
 - **Three to five skills** with paired generators and reviewers, ready to invoke
-- **A root context file** (`CLAUDE.md` or `.github/copilot-instructions.md` depending on runtime)
+- **A root context file** (a runtime-neutral `AGENTS.md` with thin per-runtime shims such as `CLAUDE.md` or `.github/copilot-instructions.md`)
 - **Nested context files** for each team area, scoped and loaded progressively
 - **An ownership registry:** who owns what, named by person
 - **One week of dog-fooding evidence:** invocations in real use, plans committed to `plans/`, reviewers run, adjustments made
@@ -79,4 +79,4 @@ The temptation at this stage is enormous. The artefact map and bus-factor list b
 - `templates/context-hierarchy.md`. the context layout template
 - [04-forcing-function-handoff.md](04-forcing-function-handoff.md): the next stage, which ties the MVO to a ritual
 - `method/the-koine-loop.md`. the generator-reviewer pairing rule
-- `adapters/claude-code/` and `adapters/copilot/`. runtime wiring
+- `adapters/claude-code/`, `adapters/codex/`, `adapters/antigravity/`, and `adapters/copilot/`. runtime wiring

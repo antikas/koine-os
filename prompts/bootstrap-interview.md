@@ -23,7 +23,7 @@ aliases:
 - **`real_output_sample`:** one to two weeks of the team's real recent output, available as file paths or a folder path. Typical sources: PR history, document folders, ticket history, Slack channel archives, meeting notes
 - **`domain`:** a one-line description of the team's domain (e.g. *"product management for the billing platform"*, *"data & AI architecture for a private markets investor"*, *"legal and compliance for a health-tech startup"*)
 
-If any input is missing, halt and ask. Do NOT invent answers.
+Resolve required facts from the request, approved plan and authorised sources. Ask the lead only for facts still missing or conflicting. Never invent answers.
 
 ### What good input looks like
 
@@ -115,9 +115,9 @@ For every artefact named in Section 2:
 
 ## Halting rules
 
-- Halt if any required input is missing
+- Hold a conclusion that depends on a missing required input. Continue independent questions.
 - Halt if the team lead answers with "we all do that" for an owner question. push back and ask for a named person
-- Halt if Section 2 produces fewer than five artefacts. either the team is new or the lead is not thinking widely; ask for more
+- Check coverage against the sample and the team’s responsibilities. Follow up on omissions. Accept a small complete set and never pad it to a target count.
 - Halt if the real output sample is clearly inconsistent with the lead's answers. report the discrepancy and ask which is correct
 - Do NOT propose skills during the interview. skills come from Stage 2 and 3, not Stage 1- Do NOT copy artefacts from another team as a starting point. every team has its own shape
 

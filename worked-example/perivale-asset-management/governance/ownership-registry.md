@@ -26,14 +26,14 @@ The lab's consolidated ownership view. Each row names an area, its primary owner
 
 | Area | Primary owner | Deputy | Last reviewed | Notes |
 |---|---|---|---|---|
-| `governance/` (decision log, readiness tracker, gap report) | Priya Raman | — | 2026-04-15 | Aria Okonkwo approves ADRs and signs off the gap report. Approver, not deputy. |
-| `data-contracts/` (contracts register) | Callum Diaz | — | 2026-04-15 | Priya Raman governance-assesses contract changes. Approver, not deputy. |
-| `pattern-catalogue/` (blessed patterns, ADRs) | Priya Raman | — | 2026-04-15 | Aria Okonkwo approves ADRs. Tomasz Weiss and Callum Diaz contribute reference implementations. |
-| `reference-implementations/` (dbt models, materialisations, tests) | Tomasz Weiss | — | 2026-04-15 | Callum Diaz reviews for contract conformance. Reviewer, not deputy. |
+| `governance/` (decision log, readiness tracker, gap report) | Priya Raman | None | 2026-04-15 | Aria Okonkwo approves ADRs and signs off the gap report. Approver, not deputy. |
+| `data-contracts/` (contracts register) | Callum Diaz | None | 2026-04-15 | Priya Raman governance-assesses contract changes. Approver, not deputy. |
+| `pattern-catalogue/` (blessed patterns, ADRs) | Priya Raman | None | 2026-04-15 | Aria Okonkwo approves ADRs. Tomasz Weiss and Callum Diaz contribute reference implementations. |
+| `reference-implementations/` (dbt models, materialisations, tests) | Tomasz Weiss | None | 2026-04-15 | Callum Diaz reviews for contract conformance. Reviewer, not deputy. |
 | `status/dashboard.md` | Aria Okonkwo | Priya Raman | 2026-04-15 | The lab lead owns the volatile-state surface. |
 | `learnings/` | Aria Okonkwo | Priya Raman | 2026-04-15 | Quarterly learnings sweep is a lab-lead responsibility. |
 | `sources/` (inbox) | Priya Raman | Aria Okonkwo | 2026-04-15 | Inbox is part of governance hygiene. |
-| `daily/` (append-only log) | shared, by author | — | 2026-04-15 | Each lab member appends their own threads. No single primary; the file itself is the source of truth. |
+| `daily/` (append-only log) | shared, by author | None | 2026-04-15 | Each lab member appends their own threads. No single primary; the file itself is the source of truth. |
 | Forcing function (monthly governance meeting) | Aria Okonkwo | Priya Raman | 2026-04-15 | If Aria is out, Priya runs the meeting. If Priya is out, Aria runs the gap report and Tomasz covers the catalogue trigger. |
 
 ## Why some rows have no deputy

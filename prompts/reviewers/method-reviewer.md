@@ -82,10 +82,10 @@ Run every check below. Each produces a per-check verdict and findings.
 
 - [ ] Does `plans/` exist and contain recent activity?
 - [ ] Are plan files produced BEFORE generator invocations (not reconstructed after)?
-- [ ] Do the three most recent plan folders contain all nine required plan file sections?
+- [ ] Do reviewed document loops cover the nine sections? Check other plans against their own convention. Fail an unsupported restriction or an unapproved omission. Fail a stage transition without explicit team lead approval for that version. A general goal alone is insufficient. Reuse the applicable decision.
 - [ ] Does every generator invocation in the recent plan folders have a paired reviewer invocation visible?
 - [ ] Are draft versions durable (saved as files) rather than ephemeral (chat bubbles)?
-- [ ] Do loops converge within three or four iterations (flag any with more as a smell)?
+- [ ] Did each loop respect its approved round limit and withhold promotion after an unresolved failure?
 - [ ] Are any generators in use without a paired reviewer?
 
 ## Output format

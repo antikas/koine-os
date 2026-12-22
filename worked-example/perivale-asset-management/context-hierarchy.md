@@ -19,9 +19,10 @@ Produced during Stage 3 (Minimum Viable OS) for the lab's Koine-OS instance. Nam
 
 ```
 perivale-data-platform-lab/
-├── CLAUDE.md                          # root context, Claude Code runtime
+├── AGENTS.md                          # shared runtime-neutral root context (Claude Code via CLAUDE.md import, Codex natively, Antigravity via plugin or CLI rules, Copilot via .github/copilot-instructions.md pointer)
+├── CLAUDE.md                          # thin Claude Code shim; imports @AGENTS.md
 ├── .github/
-│   ├── copilot-instructions.md        # root context, Copilot runtime
+│   ├── copilot-instructions.md        # thin Copilot pointer shim
 │   └── instructions/
 │       ├── data-contracts.instructions.md       # applyTo: data-contracts/**
 │       ├── reference-implementations.instructions.md # applyTo: reference-implementations/**
@@ -61,7 +62,7 @@ The root file does **not** carry:
 
 ## What goes in each nested area
 
-Four nested areas, each scoped by an `applyTo:` glob on the Copilot runtime or by directory proximity on the Claude Code runtime.
+Four nested areas, shown under `nested-context/` as Copilot `applyTo:` files. On the other runtimes, the same area context sits in each runtime's native scoping mechanism: nested `CLAUDE.md` files in area folders for Claude Code, nested `AGENTS.md` files in area folders for Codex, and the nearest project `AGENTS.md` for Antigravity.
 
 ### `data-contracts/**`
 

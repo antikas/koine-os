@@ -62,8 +62,8 @@ original-frontmatter-preserved: true
 archive/
 ├── CONVENTION.md                     # explains the archive-not-delete rule
 ├── projects/
-│   └── engineering-ai-era/
-│       └── current-focus.md          # archived from projects/engineering-ai-era/current-focus.md
+│   └── example-series/
+│       └── status.md                 # archived from projects/example-series/status.md
 ├── concepts/
 │   └── <archived concept>.md
 └── learnings/
@@ -85,22 +85,21 @@ archived: true
 archived-date: 2026-02-26
 archived-by: <archiver-name>
 archived-reason: >
-  Article 01 of the Engineering in the AI Era series was published. The working
-  folder is archived; future articles in the series live under a new folder
-  structure in the blog repo.
-superseded-by: projects/blog/series/engineering-ai-era/
-original-path: projects/engineering-ai-era/current-focus.md
+  Part 1 of the Example Series was published. The working folder is archived;
+  future entries in the series live under the new published-series directory.
+superseded-by: projects/published-series/example-series/
+original-path: projects/example-series/status.md
 original-frontmatter-preserved: true
 ---
 
-# ARCHIVED: Engineering in the AI Era: Current Focus
+# ARCHIVED: Example Series: Status
 
 **This file is archived:** Content below is preserved for historical reference but is no longer authoritative.
 - **Archived on:** 2026-02-26
 - **Archived by:** <archiver-name>
-- **Reason:** Article 01 published; series moved to blog repo under new folder
-- **Current guidance:** projects/blog/series/engineering-ai-era/
-- **Original path:** projects/engineering-ai-era/current-focus.md
+- **Reason:** Part 1 published; series moved under the new published-series directory
+- **Current guidance:** projects/published-series/example-series/
+- **Original path:** projects/example-series/status.md
 
 ---
 

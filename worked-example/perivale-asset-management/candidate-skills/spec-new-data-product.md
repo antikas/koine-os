@@ -26,8 +26,8 @@ The four parts of a Koine-OS generator specification, per [the-koine-loop.md](..
 The generator consumes:
 
 - **`brief`:** a seed brief file. Conventionally `plans/YYYY-MM-DD-<product>-bootstrap/seed-brief.md`. Names the product, the problem, the primary consumer, the expected shape.
-- **`related_contracts`:** a list of existing contracts under [../data-contracts/](../data-contracts/) that inform the new contract's shape.
-- **`patterns`:** [../patterns/catalogue.md](../patterns/catalogue.md), so the spec can declare which blessed patterns apply.
+- **`related_contracts`:** a list of existing contracts under `data-contracts/` that inform the new contract's shape.
+- **`patterns`:** `patterns/catalogue.md`, so the spec can declare which blessed patterns apply.
 - **`template`:** the data product specification template at `templates/data-product-specification.md`.
 
 ### Transformation

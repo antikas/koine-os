@@ -37,7 +37,7 @@ Custom test SQL lives next to the model it tests, under `tests/`. The test's nam
 
 ## Pattern pairing
 
-Every blessed pattern in [patterns/catalogue.md](../patterns/catalogue.md) has a paired reference implementation here. If a pattern is blessed without an implementation, the pattern reviewer flags the ADR as incomplete and the pattern is demoted to candidate status.
+Every blessed pattern in `patterns/catalogue.md` has a paired reference implementation here. If a pattern is blessed without an implementation, the pattern reviewer flags the ADR as incomplete and the pattern is demoted to candidate status.
 
 ## Owner
 

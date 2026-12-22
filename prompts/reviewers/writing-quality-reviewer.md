@@ -53,8 +53,8 @@ This reviewer closes that gap. It audits prose against four criteria: AI writing
 These are the patterns that mark prose as AI-produced regardless of content quality. Each is a FAIL trigger.
 
 **Punctuation and typography fingerprints:**
-- **Em dashes (U+2014, `—`) used anywhere.** Banned without exception. Replace with commas, full stops, colons, parentheses, or sentence restructure. No exceptions for tables, citation lines, quoted material, or code blocks.
-- **En dashes (U+2013, `–`) used anywhere.** Banned without exception. Replace with ASCII hyphens (U+002D). Ranges like "Sessions A–E" become "Sessions A-E" and "3–5 items" becomes "3-5 items". No exceptions for tables, citation lines, quoted material, or code blocks.
+- **Em dashes (U+2014) used anywhere.** Banned without exception. Replace with commas, full stops, colons, parentheses, or sentence restructure. No exceptions for tables, citation lines, quoted material, or code blocks.
+- **En dashes (U+2013) used anywhere.** Banned without exception. Replace with ASCII hyphens (U+002D). "Sessions A`[U+2013]`E" becomes "Sessions A-E" and "3`[U+2013]`5 items" becomes "3-5 items". No exceptions for tables, citation lines, quoted material, or code blocks.
 - **Only ASCII hyphens (U+002D, `-`) are permitted.** Any long dash of any width is a FAIL.
 - **Semicolons used for rhythm** rather than for joining two independent clauses of equal weight. AI uses semicolons to sound sophisticated; practitioners use full stops.
 - **Curly quotes mixed with straight quotes** in the same file. Pick one.
@@ -84,11 +84,11 @@ These are the patterns that mark prose as AI-produced regardless of content qual
 
 ### Category 2: Practitioner voice (must be present)
 
-The voice Koine-OS documents should use is the voice of Georgios's published work: practitioner, specific, earned, understated, uses concrete examples from real work rather than abstract principles. Check for absence of practitioner markers, not just presence of AI markers.
+The voice Koine-OS documents should use is a direct practitioner voice: specific, earned, understated, using concrete examples from real work rather than abstract principles. Check for absence of practitioner markers, not just presence of AI markers.
 
 **Practitioner voice markers that SHOULD appear:**
 
-- **Specific examples from real work** rather than hypothetical ones. *"The vault's `/session-end` skill"* is practitioner. *"A mechanism that triggers on team rituals"* is consultant.
+- **Specific examples from real work** rather than hypothetical ones. *"The team's `/close-task` skill"* is practitioner. *"A mechanism that triggers on team rituals"* is consultant.
 - **Understated confidence:** Strong claims with no hedging, but also no theatrical emphasis. *"The pack refuses to produce more than five skills"* not *"The pack absolutely will not under any circumstances..."*.
 - **Concrete nouns over abstract ones:** *"A PM team's artefact map"* over *"a team's productivity structure"*.
 - **Lived experience as implicit authority:** *"I have been running this on myself for years"* once, not repeatedly.
@@ -112,7 +112,7 @@ Every substantive claim the pack makes should either be grounded in the author's
 - **"Every team OS effort..."** or **"Every time this happens...".** universal claims about patterns the author has seen maybe five of.
 - **Statistics without sources:** *"70% auto-invoke rate"* is acceptable only if it is the author's direct observation; if it is a second-hand number, it needs a source.
 - **"As I have seen..."** or **"In my experience..."** used as a catch-all to launder opinion as earned authority. Name the specific experience or drop the frame.
-- **CV recitation:** Listing *"25 years in financial services"* or *"five years running the vault"* more than once in the same document.
+- **CV recitation:** Listing *"25 years in financial services"* or *"five years running the knowledge base"* more than once in the same document.
 - **Humble-bragging:** *"I had to re-read my own published work to remember I had this insight"* is acceptable once because it is true and humanising. Twice would be a mark.
 - **Overclaiming the novelty of the pack:** Koine-OS synthesises existing patterns. It does not invent them. Language that implies invention must be flagged.
 
@@ -174,7 +174,7 @@ Record flagged claims with suggested rewrites (ground, cite, or mark as opinion)
 
 Build a list of every concept, principle, or pattern mentioned in the file. For each, ask:
 
-- Does this concept have a specific prior source? (Stulberg's write-up, Architecture as Context, How Georgios Works with Claude Code, Writing Code Was Never the Hard Part, Business Logic Outlives Technology, Performance Tuning Mindset, the reviewer-pattern learning, dbt-fdp-build, other)
+- Does this concept have a specific prior source? (Stulberg's write-up, Architecture as Context, My Learnings from a Month Using Claude Code to Build a Hobby App, Writing Code Was Never the Hard Part, Business Logic Outlives Technology, Performance Tuning Mindset, the reviewer-pattern learning, other)
 - Is the source named at first use in the file?
 - Is the attribution accurate?
 
@@ -281,7 +281,7 @@ OR
 
 ## Relationship to runtime-specific writing skills
 
-On Claude Code, the author's vault has user-level skills (`/humanise`, `/voice-dna`, `/credential-calibration`, `/domain-accuracy`, and `/review` which runs all four) that encode similar checks. Those skills can be invoked directly against pack files during a Tier 1 audit, they are the runtime-specific implementation of what this neutral-form reviewer encodes.
+On Claude Code, an instance can wire user-level writing review skills (covering AI fingerprints, practitioner voice, credential calibration, and domain accuracy, plus a combined review skill) that encode similar checks. Those skills can be invoked directly against pack files during a Tier 1 audit; they are the runtime-specific implementation of what this neutral-form reviewer encodes.
 
 Other runtimes (Copilot, future) that do not have equivalent skills can either:
 1. Use this reviewer directly as a neutral-form prompt

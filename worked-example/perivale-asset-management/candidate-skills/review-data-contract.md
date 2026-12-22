@@ -20,8 +20,8 @@ A proposed change to a data contract arrives (field added, type changed, SLA adj
 ### Inputs
 
 - **`proposed_change`:** a markdown file or diff against the existing contract file. Conventionally `plans/YYYY-MM-DD-<contract>-change/proposed-change.md`.
-- **`current_contract`:** the existing contract file under [../data-contracts/](../data-contracts/).
-- **`consumer_register`:** [../data-contracts/consumer-register.md](../data-contracts/consumer-register.md).
+- **`current_contract`:** the existing contract file under `data-contracts/`.
+- **`consumer_register`:** `data-contracts/consumer-register.md`.
 - **`breaking_change_taxonomy`:** the taxonomy declared in the [`data-contracts.instructions.md`](../nested-context/data-contracts.instructions.md) nested context.
 - **`past_reviews`:** the most recent five reviews under `plans/` that touched this contract, loaded as precedent.
 

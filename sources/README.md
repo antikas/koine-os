@@ -60,10 +60,14 @@ Define a ritual or a skill that compiles sources into refined artefacts on a cad
 - A weekly or monthly ritual where the inbox is reviewed and signal is lifted into the right home
 - An ad-hoc pull when a new piece of work needs the raw material's signal compiled
 
+The pack ships `prompts/compile-source.md` (paired with `prompts/reviewers/compile-source-reviewer.md`) as the default skill-shaped enactment, runtime-wrapped by `adapters/claude-code/skills/example-compile-source.md` and `adapters/copilot/prompts/example-compile-source.prompt.md`. An instance may compile via a meeting ritual instead; both paths satisfy the discipline.
+
 The point is that the compile step is a named ritual, not a vague intention. Discipline 10 (forcing functions) ties the compile step to a calendar trigger.
 
 ## Related files
 
 - [../method/knowledge-discipline.md](../method/knowledge-discipline.md), discipline 9 (sources inbox)
 - [../method/04-forcing-function-handoff.md](../method/04-forcing-function-handoff.md), how rituals trigger discipline
+- [../prompts/compile-source.md](../prompts/compile-source.md), the default skill-shaped enactment of this discipline
+- [../prompts/reviewers/compile-source-reviewer.md](../prompts/reviewers/compile-source-reviewer.md), the paired Tier 2 reviewer for compile-source
 - [../prompts/reviewers/knowledge-discipline-reviewer.md](../prompts/reviewers/knowledge-discipline-reviewer.md), the Tier 1 reviewer that audits this surface

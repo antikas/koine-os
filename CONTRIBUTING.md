@@ -51,11 +51,15 @@ tricolons, no bullet lists of adjectives, no "the future of knowledge
 work", no sentences whose subject is the pack rather than the reader's
 problem.
 
+## How content enters the pack
+
+Content originates in the author's private working environment and is promoted through a review ritual before being published as a snapshot. The ritual defines what qualifies for promotion and how instance-specific context is stripped. Pack instances pull from the published snapshot rather than from any private environment directly.
+
 ## Scope of the public pack
 
 The public pack contains the runtime-neutral core, a fictional worked
-example, adapters for Claude Code and GitHub Copilot, and scaffolding for
-plans, daily logs, learnings, and status. It does not contain:
+example, adapters for Claude Code, Codex, Antigravity, and GitHub Copilot,
+and scaffolding for plans, daily logs, learnings, and status. It does not contain:
 
 - The author's private working vault.
 - The memory and composition architecture that sits alongside the pack

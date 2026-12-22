@@ -21,8 +21,8 @@ The report is a **projection**, not a source. Hand-editing the report is forbidd
 
 ### Inputs
 
-- **`decision_log`:** [../governance/decision-log.md](../governance/decision-log.md).
-- **`readiness_tracker`:** [../governance/readiness-tracker.md](../governance/readiness-tracker.md).
+- **`decision_log`:** `governance/decision-log.md`.
+- **`readiness_tracker`:** `governance/readiness-tracker.md`.
 - **`previous_report`** (optional): the last month's gap report, so the skill can flag which gaps are new, persisting, or resolved since the last run.
 - **`lifecycle_state_machine`:** the generic state machine from [koine-os/method/intent-readiness-separation.md](../../../method/intent-readiness-separation.md), used as the canonical shape of legal states and transitions.
 

@@ -35,7 +35,7 @@ Borderline cases, such as changing a field's default value or changing which ups
 
 ## Review pipeline
 
-Any proposed contract change invokes the `review-data-contract` skill through the Koine Loop. See [koine-os/prompts/reviewers/method-reviewer.md](../koine-os/prompts/reviewers/method-reviewer.md) for the paired reviewer that audits the review itself.
+Any proposed contract change invokes the `review-data-contract` skill through the Koine Loop. See [koine-os/prompts/reviewers/method-reviewer.md](../../../prompts/reviewers/method-reviewer.md) for the paired reviewer that audits the review itself.
 
 The review produces four named outputs:
 
