@@ -30,7 +30,7 @@ The adapter is deliberately thin for the same reasons as the Claude Code adapter
 | Slash commands (`/prompt-name`) | Named explicit invocation of prompts |
 | Agent mode (with Claude model selection) | Multi-step execution; substitute for Claude Code's plan mode + sub-agents |
 | Chat variables (`#file:`, `#sym:`, `#codebase`) | Input loading for prompt invocations |
-| Tools and MCP | Available to any prompt that declares them in frontmatter |
+| Tools and MCP | Use configured tools within the applicable permission limits |
 
 ## Runtime mechanics: honest documentation
 
@@ -39,19 +39,17 @@ Copilot gives you less native support for the Koine Loop than Claude Code does. 
 ### What Copilot gives you natively
 
 - **`applyTo:` globs for conditional context loading.** More precise than Claude Code's nested `CLAUDE.md` in one important way: context can be scoped by file pattern, not just by directory. A Copilot instance can load PR review context only when touching `**/*.prr.md` files, for example. This is a genuine ergonomic win over Claude Code.
-- **Prompt files with frontmatter.** Declared mode (agent or ask), declared description, declared tools. These give wrappers a clean place to live and be discovered via `/prompt-name`.
+- **Prompt files with frontmatter.** Specify the agent and description. Inherit the configured tools unless a deliberate list is required.
 - **Agent mode with Claude model selection.** Multi-step execution is available, and when the selected model is Claude, the quality of generation and review stays at parity with a Claude Code instance.
-- **Tools and MCP**, first-class, same as Claude Code. Any prompt that declares tools in its frontmatter has them available at invocation time.
+- **Tools and MCP** follow agent and workspace permissions. Restrict sensitive inputs to authorised destinations. A tool being available gives no permission to transmit data. Keep read-only reviewers read-only.
 - **Committed plan files.** Nothing stops a Copilot user from writing plan files to `plans/YYYY-MM-DD-<topic>/` and the pack convention is that they must. Copilot will not enforce this; the team discipline does.
 
 ### What Copilot does not give you (and how the adapter works around it)
 
 - **No plan mode equivalent.** Claude Code's plan mode is a first-class runtime feature. Copilot has agent mode, which is closer to Claude Code's execution than to its planning. The adapter provides a two-prompt pattern to replicate plan mode (both prompts ship in this folder, at [prompts/plan-first.prompt.md](prompts/plan-first.prompt.md) and [prompts/execute-plan.prompt.md](prompts/execute-plan.prompt.md), and are copied into a Copilot instance during snapshot):
-  1. `/koine-plan-first` produces a plan file in `plans/YYYY-MM-DD-<topic>/plan.md`. Halts.
-  2. User reviews and edits the plan file.
-  3. `/koine-execute-plan plans/YYYY-MM-DD-<topic>/plan.md` reads the plan and executes it.
-
-  This costs two explicit prompt invocations per Koine Loop cycle. The overhead is small; the benefit is that plan mode discipline is preserved across runtimes.
+  1. `/koine-plan-first` prepares the document loop plan. A request only to plan ends there.
+  2. Check approval for this version and scope. Reuse a recorded decision.
+  3. Follow `execute-plan.prompt.md` when authorised. A runtime that requires a person to invoke the command can resume with `/koine-execute-plan #file:plans/YYYY-MM-DD-<topic>/plan.md`.
 
 - **No auto-invoke of prompts by natural language.** Copilot requires explicit `/prompt-name` invocation. This is actually a small blessing: it eliminates the 30 percent auto-invoke failure mode. The cost is that plan files must name every prompt explicitly, which was already a Koine-OS convention anyway.
 
@@ -63,17 +61,17 @@ Copilot gives you less native support for the Koine Loop than Claude Code does. 
 
 The loop shape is identical across runtimes; the mechanics differ. On Copilot:
 
-1. **Step 1, prompt.** Invoke `/koine-plan-first` with a task description. The `plan-first.prompt.md` prompt produces a plan file at `plans/YYYY-MM-DD-<topic>/plan.md` and halts. The user reviews and optionally edits the plan.
+1. **Plan.** Use the existing approved plan or prepare it with `/koine-plan-first`. Resolve any outstanding decision before its dependent step.
 
 2. **Step 2, create.** Invoke `/koine-execute-plan` pointing at the plan file. Agent mode reads the plan, invokes the named generator prompt, and writes the output to `plans/YYYY-MM-DD-<topic>/draft-v1.md`. The generator's Copilot wrapper makes the output path deterministic.
 
 3. **Step 3, review.** The plan file lists the reviewers. Agent mode invokes them in sequence (or in parallel where agent mode supports it), reading the draft file and writing each critique to `plans/YYYY-MM-DD-<topic>/review-<reviewer-name>.md`.
 
-4. **Step 4, adjust.** The user reviews the critique files. The user then invokes the generator again with the findings as additional context, producing `draft-v2.md`. This is slightly more manual than Claude Code because Copilot does not have a persistent planning agent holding the loop state across invocations.
+4. **Step 4, adjust.** The executing agent uses the critiques to revise the draft in the same invocation. Preserve earlier drafts. Stop for a required human decision or at the agreed round limit.
 
-5. **Step 5, loop.** Steps 3 and 4 repeat. When all reviewers pass, the final file is promoted out of `plans/` to its permanent home. The `plans/` folder retains the full history.
+5. **Step 5, loop.** Steps 3 and 4 repeat. When all reviewers pass on one draft and promotion is authorised, the final file is promoted out of `plans/` to its permanent home. The `plans/` folder retains the full history.
 
-The net cost of the Copilot workarounds over Claude Code is roughly two additional explicit prompt invocations per loop cycle, plus slightly more manual orchestration between iterations. For teams that have never used Claude Code, this is not friction. It is just how the pack works.
+On resumption, use the execution log and saved verdicts to recover the first unfinished step. A missing review or exhausted round allowance prevents promotion.
 
 ## How to wrap a neutral prompt as a Copilot prompt file
 
@@ -86,7 +84,7 @@ The rules are the same as for Claude Code wrappers, with Copilot-specific frontm
 1. **The wrapper is thin.** No more than 30 lines of body content below the frontmatter.
 2. **The wrapper points at the neutral prompt by path** (relative to the instance root: `koine-os/prompts/<name>.md`).
 3. **The wrapper declares the paired reviewer(s).**
-4. **The wrapper uses Copilot frontmatter fields correctly** (`mode: agent`, `description:`, optional `tools:` list).
+4. **Use the documented prompt fields.** Set `agent:` and `description:`. Omit `tools:` for inheritance. Check both file access for writers and intentional read-only review.
 5. **The wrapper uses no runtime-neutral-breaking syntax in the body.** If the body contains anything Claude Code-specific, that is an error.
 
 ## Nested context via instructions files
@@ -115,14 +113,14 @@ Typical instance layout:
 
 When a Koine-OS instance is bootstrapped on Copilot, the core is snapshotted the same way as for Claude Code: copied, not linked, at a version stamp. The snapshot process:
 
-1. Decide the instance location (e.g. `D:/src/<your-instance-name>/`).
+1. Decide the instance location (e.g. `<workspace-root>/<your-instance-name>/`).
 2. Copy the koine-os core (your local clone of `github.com/antikas/koine-os`, or your existing snapshot location) to the instance at `koine-os/`.
-3. Record the snapshot version in the instance's root `koine-os-instance.md` file: *pulled from koine-os v0.N on YYYY-MM-DD*.
+3. Record the snapshot version in the instance's root `koine-os-instance.md` file: *pulled from koine-os vYYYY.MM on YYYY-MM-DD*.
 4. Copy `adapters/copilot/copilot-instructions.md` to `.github/copilot-instructions.md` and fill in the placeholders.
 5. Copy `adapters/copilot/PROMPT-WRAPPER-TEMPLATE.md` and use it to generate `.github/prompts/<name>.prompt.md` for every neutral prompt the instance wants to use.
 6. Copy `adapters/copilot/prompts/plan-first.prompt.md` and `execute-plan.prompt.md` directly. These are adapter primitives, not wrappers, and belong in every Copilot instance.
 7. Copy `adapters/copilot/INSTRUCTIONS-TEMPLATE.md` and use it to generate `.github/instructions/*.instructions.md` for each team area (customers, metrics, features, etc.).
-8. Commit the snapshot as the first commit in the instance's repo with delta notation: `ADDED: koine-os v0.N snapshot, first Copilot instance commit`.
+8. Commit the snapshot as the first commit in the instance's repo with delta notation: `ADDED: koine-os vYYYY.MM snapshot, first Copilot instance commit`.
 
 ## Delivery format: sharing the pack with another team
 

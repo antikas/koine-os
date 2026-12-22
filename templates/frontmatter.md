@@ -92,7 +92,7 @@ Alternative names this file might be searched by. Useful when the canonical `nam
 **Example:**
 ```yaml
 aliases:
-  - The Eleven Disciplines
+  - The Twelve Disciplines
   - Knowledge Discipline
   - Documentation as Infrastructure
 

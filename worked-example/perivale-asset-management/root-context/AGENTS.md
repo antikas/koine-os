@@ -36,3 +36,12 @@ Load the relevant local context for `data-contracts/`, `reference-implementation
 The monthly platform governance meeting is the primary forcing function. It drives the gap report, pattern catalogue refresh, and contract change-log review.
 
 Missing the meeting invokes the recovery protocol in `governance/forcing-function.md`.
+
+## Supported runtimes
+
+All four runtimes load this file as their single shared root context:
+
+- **Claude Code:** loads this file through the thin `CLAUDE.md` shim (`@AGENTS.md`).
+- **Codex:** reads `AGENTS.md` natively alongside its session-start hook and global router.
+- **Antigravity:** loads `AGENTS.md` through its configured desktop app plugin rule or CLI rule.
+- **GitHub Copilot:** is directed to this file by the thin `.github/copilot-instructions.md` pointer shim, paired with `applyTo:` scoped `.github/instructions/*.instructions.md` files.

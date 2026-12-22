@@ -48,7 +48,7 @@ Full details: `koine-os/method/the-koine-loop.md`.
 
 ## Knowledge discipline
 
-This instance runs the eleven knowledge disciplines documented in `koine-os/method/knowledge-discipline.md`. The forcing function for this instance is:
+This instance runs the twelve knowledge disciplines documented in `koine-os/method/knowledge-discipline.md`. The forcing function for this instance is:
 
 **Forcing function:** <NAMED RITUAL, e.g., "the weekly team sync", "the fortnightly retro", "every feature launch", "every ADR review meeting">
 **Trigger:** <UNAMBIGUOUS STATEMENT, e.g., "when a feature ships, the repo is updated before the feature is marked shipped in Linear">

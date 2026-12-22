@@ -79,5 +79,5 @@ If you do not adopt the archetypes:
 ## Related files
 
 - [00-overview.md](00-overview.md), the at-a-glance method map. Mentions the archetypes only in passing.
-- [knowledge-discipline.md](knowledge-discipline.md), the eleven knowledge disciplines. Independent of which archetypes a team adopts.
+- [knowledge-discipline.md](knowledge-discipline.md), the twelve knowledge disciplines. Independent of which archetypes a team adopts.
 - [04-forcing-function-handoff.md](04-forcing-function-handoff.md), how ownership is recorded for any archetype, named or unnamed.

@@ -32,7 +32,7 @@ Immutable once Accepted. A change to a prior decision means a new ADR that super
 
 ## Readiness tracker conventions
 
-The tracker records the operational state of every entity named in the decision log. States follow the generic lifecycle from [koine-os/method/intent-readiness-separation.md](../koine-os/method/intent-readiness-separation.md), renamed for the lab's domain:
+The tracker records the operational state of every entity named in the decision log. States follow the generic lifecycle from [koine-os/method/intent-readiness-separation.md](../../../method/intent-readiness-separation.md), renamed for the lab's domain:
 
 ```
 Proposed → Committed → Building → Available → In-Use → Sunset-Announced → Migrating → Retired
@@ -53,7 +53,7 @@ The report has four categories:
 
 ## Forcing function
 
-The lab's primary forcing function is the **monthly platform governance meeting**, see [forcing-function.md](forcing-function.md). The meeting cascades over three disciplines: gap report review, pattern catalogue refresh, contract change log review.
+The lab's primary forcing function is the **monthly platform governance meeting**, see [forcing-function.md](../forcing-function.md). The meeting cascades over three disciplines: gap report review, pattern catalogue refresh, contract change log review.
 
 ## Owner
 

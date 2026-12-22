@@ -11,6 +11,11 @@ adopted-on: 2026-01-07
 optional-principles:
   - org-neutrality
   - unilateral-usability
+runtimes:
+  - claude-code
+  - codex
+  - antigravity
+  - copilot
 adopted-by:
   - Aria Okonkwo, lab lead
 aliases:
@@ -27,6 +32,15 @@ This is the instance-declaration file an adopter creates after running the boots
 - **Pack version snapshot:** `<koine-os-pack-v1.0>`. Replaced with the actual cutover tag when the public pack ships.
 - **Adoption date:** 2026-01-07. The first governance meeting cycle, run with Aria's manager present as witness, is the moment the lab took ownership.
 - **Lead:** Aria Okonkwo. The named human accountable for the instance's compliance with the method.
+
+## Runtimes in use
+
+The lab runs Koine-OS across four runtimes from one shared `AGENTS.md` root context:
+
+- **Claude Code (`claude-code`):** thin `CLAUDE.md` shim importing `@AGENTS.md`.
+- **Codex (`codex`):** reads the repository `AGENTS.md` natively; separately, a session-start hook emits the universal core and a global `AGENTS.md` router carries Codex mechanics.
+- **Antigravity (`antigravity`):** points desktop app plugin and CLI rules at `AGENTS.md` with least-privilege MCP scoping.
+- **GitHub Copilot (`copilot`):** thin `.github/copilot-instructions.md` pointer shim to `AGENTS.md` and `applyTo:` scoped nested instructions.
 
 ## Optional core principles in scope
 

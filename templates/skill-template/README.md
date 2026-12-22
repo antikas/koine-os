@@ -22,14 +22,18 @@ For a skill named `<skill-name>`:
 2. **`prompts/reviewers/<skill-name>-reviewer.md`**, neutral Tier 2 reviewer prompt. Runtime-agnostic. Carries the per-skill quality bar.
 3. **`templates/<skill-name>.md`**, artefact template. Frontmatter schema and section structure for the artefact the skill produces.
 4. **Generator adapter wrapper.** Thin reference to the neutral source. Path depends on the runtime:
-   - Claude Code: `.claude/skills/<skill-name>.md`
+   - Claude Code: `.claude/skills/<skill-name>/SKILL.md` (or shared `.agents/skills/<skill-name>/SKILL.md`)
+   - Codex: `.agents/skills/<skill-name>/SKILL.md`
+   - Antigravity: `skills/<skill-name>/SKILL.md` (desktop plugin) or shared `.agents/skills/<skill-name>/SKILL.md`
    - Copilot: `.github/prompts/<skill-name>.prompt.md`
 5. **Reviewer adapter wrapper.** Thin reference to the neutral source. Path depends on the runtime:
-   - Claude Code: `.claude/skills/<skill-name>-reviewer.md`
+   - Claude Code: `.claude/skills/<skill-name>-reviewer/SKILL.md` (or shared `.agents/skills/<skill-name>-reviewer/SKILL.md`)
+   - Codex: `.agents/skills/<skill-name>-reviewer/SKILL.md`
+   - Antigravity: `skills/<skill-name>-reviewer/SKILL.md` (desktop plugin) or shared `.agents/skills/<skill-name>-reviewer/SKILL.md`
    - Copilot: `.github/prompts/<skill-name>-reviewer.prompt.md`
 6. **`worked-examples/<skill-name>.md`**, end-to-end worked example. Demonstrates the skill on a representative case with a full Koine Loop pass.
 
-A pack supporting both runtimes ships both adapter wrappers (items 4 and 5 expand to two files each, one per runtime). A pack supporting one runtime ships only that runtime's wrappers. Consult `adapters/claude-code/` and `adapters/copilot/` for runtime-specific wrapping patterns.
+A pack supporting multiple runtimes ships the matching adapter wrappers for each supported runtime (items 4 and 5 expand to one wrapper per runtime, or share `.agents/skills/` across Claude Code, Codex, and Antigravity). A pack supporting one runtime ships only that runtime's wrappers. Consult `adapters/claude-code/`, `adapters/codex/`, `adapters/antigravity/`, and `adapters/copilot/` for runtime-specific wrapping patterns.
 
 ## Why this shape
 
@@ -40,7 +44,7 @@ A pack supporting both runtimes ships both adapter wrappers (items 4 and 5 expan
 
 ## Discovery
 
-The flat `prompts/` and `templates/` layout is what Copilot's `/prompt-name` discovery actually works with. Nested per-skill folders (`skills/<skill-name>/generator.md`) break invocation and were dropped from the standard shape.
+The flat `prompts/` and `templates/` layout is what Copilot's `/prompt-name` discovery actually works with. Nested per-skill prompt folders (`skills/<skill-name>/generator.md`) were dropped from `prompts/`; this is distinct from the runtime `<name>/SKILL.md` wrapper directories required by Claude Code, Codex, and Antigravity.
 
 ## Where to start
 

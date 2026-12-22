@@ -43,4 +43,4 @@ One file per calendar date. Use `##` headers per lab member or per thread. Mark 
 ## Related files
 
 - [2026-04-15.md](2026-04-15.md), example entry, the April governance meeting day
-- [../../../method/knowledge-discipline.md](../../../method/knowledge-discipline.md), discipline 5 (append-only daily log) — pack-side
+- [../../../method/knowledge-discipline.md](../../../method/knowledge-discipline.md), discipline 5 (append-only daily log), pack-side

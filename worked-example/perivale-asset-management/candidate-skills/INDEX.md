@@ -30,4 +30,4 @@ Outline only. None of the five is yet wired into Claude Code or Copilot; the wor
 ## Related files
 
 - [../forcing-function.md](../forcing-function.md), which skills are mandatory inputs to the monthly meeting cascade
-- [../../../method/02-mvo-bootstrap.md](../../../method/02-mvo-bootstrap.md), Stage 2 of the method — pack-side
+- [../../../method/02-bus-factor-audit.md](../../../method/02-bus-factor-audit.md), Stage 2 of the method (pack-side)

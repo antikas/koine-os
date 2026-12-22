@@ -1,7 +1,6 @@
 ---
-mode: agent
+agent: agent
 description: Interview a team lead to produce an initial artefact map for a new Koine-OS instance, Stage 1 of the method
-tools: []
 ---
 
 # /koine-bootstrap-interview
@@ -18,9 +17,9 @@ When this prompt is invoked via `/koine-bootstrap-interview`:
 
 1. Read the source neutral prompt in full. Use `#file:koine-os/prompts/bootstrap-interview.md` to load it.
 2. Confirm the invocation has the required inputs: team name, team lead identity, one to two weeks of real team output (document lists, PR histories, or similar as `#file:` references).
-3. If inputs are missing, halt and ask the team lead to name them explicitly.
+3. Resolve inputs from the request, approved plan and authorised sources. Ask the team lead only for facts that remain missing or ambiguous.
 4. Apply the prompt's transformation: conduct the structured interview, produce an artefact map.
-5. Write output to the draft path named in the active plan file. If no plan file is active, halt and instruct the user to invoke `/koine-plan-first` first.
+5. Write output to the draft path named in the active plan file. Reuse an approved plan. If a required plan is missing, prepare it and obtain the required approval before execution.
 6. Return a pointer to the output file and an invocation record for the plan file.
 7. Do NOT invoke the method reviewer automatically. the plan file names reviewers, not this wrapper.
 
@@ -46,3 +45,5 @@ Which runs this prompt as the generator, then the two reviewers, and iterates un
 This file is one of the example wrappers shipped with the Copilot adapter to show the wrapping pattern in practice. It references the neutral prompt `bootstrap-interview.md` in `koine-os/prompts/`.
 
 The pattern it demonstrates is what every Copilot instance's `.github/prompts/` directory will look like (alongside the `plan-first.prompt.md` and `execute-plan.prompt.md` adapter primitives): thin wrappers, each pointing at a source neutral prompt, each declaring its paired reviewer(s), each relying on the two-prompt pattern for orchestration.
+
+Use only the authorised team sources and destinations. Do not send interview material to an external tool without the required permission.

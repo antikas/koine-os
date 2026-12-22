@@ -41,7 +41,10 @@ Intent is where hallucination lives. A generator given intent produces plausible
 
 Every generator prompt in the Koine-OS pack must declare, explicitly:
 
-1. **The inputs it consumes:** named files, named fields, named predicates. Not *"the team's context"*; specific artefacts loaded explicitly with paths or identifiers.2. **The transformation it performs:** the decision logic, the rules, the templates to apply, the constraints to honour.3. **The output shape it produces:** a specific file at a specific path, with specific frontmatter, a specific structure, a specific set of sections, specific required fields.4. **The verification criteria its paired reviewer will apply.** the checks the output must pass before it is considered clean.
+1. **The inputs it consumes:** named files, named fields, named predicates. Not *"the team's context"*; specific artefacts loaded explicitly with paths or identifiers.
+2. **The transformation it performs:** the decision logic, the rules, the templates to apply, the constraints to honour.
+3. **The output shape it produces:** a specific file at a specific path, with specific frontmatter, a specific structure, a specific set of sections, specific required fields.
+4. **The verification criteria its paired reviewer will apply:** the checks the output must pass before it is considered clean.
 
 A generator that cannot declare all four is not a Koine-OS generator. It is a chatbot with a template dressed up as a skill, and it will not produce work the team can trust.
 
@@ -86,7 +89,7 @@ Each paired reviewer runs against the draft. Each reviewer writes its critique t
 plans/YYYY-MM-DD-topic/review-<reviewer-name>.md
 ```
 
-Reviewers run in parallel where the runtime supports it. Claude Code adapter uses sub-agents. Copilot adapter uses agent mode with explicit per-reviewer invocations, or sequential invocation with temp-file writes between steps.
+Reviewers run in parallel where the runtime supports it. Claude Code adapter uses sub-agents. Codex adapter uses collaboration agents. Antigravity adapter uses explicit separate or sequential reviewer invocations, each writing its critique to a sibling file. Copilot adapter uses agent mode with explicit per-reviewer invocations, or sequential invocation with temp-file writes between steps.
 
 The critique file is structured:
 - **Pass / fail:** the binary verdict against the specification
@@ -132,9 +135,9 @@ The `plans/YYYY-MM-DD-topic/` folder is committed to the instance's repo. Never 
 
 ### Convention 3: the loop is convergent, not endless
 
-A loop that does not converge is a bug. Either the specification is ambiguous (fix the specification), or the reviewer is inconsistent (fix the reviewer), or the generator is hallucinating despite the specification (fix the prompt). A generator that loops more than three or four times without converging is telling the team something is wrong with the setup, not the output.
+If the loop reaches its limit, identify the cause. Clarify an ambiguous specification, resolve an inconsistent review or correct the generator. The plans convention supplies the default when no project limit applies.
 
-The Tier 1 method reviewer looks at `plans/` activity specifically for this. Loops that exceed four iterations are flagged as a smell.
+The method reviewer checks the approved round limit. At that limit, record unresolved findings and withhold promotion. Continue independent authorised work.
 
 ## Anti-patterns
 
@@ -180,12 +183,22 @@ The loop shape is identical across runtimes, but the mechanics differ:
 - Skills auto-invoke reviewers where possible; explicit naming in the plan file covers the ~30% case where auto-invoke fails.
 - Sub-agents fan out reviewers in parallel, writing to sibling files.
 
+**Codex adapter:**
+- A session-start hook emits the universal core rules and Codex reads the project root `AGENTS.md` directly.
+- The plan file is written to `plans/.../plan.md`, naming the generator, inputs, and reviewers explicitly.
+- Collaboration agents run reviewers in parallel and write critiques to sibling files; per-turn and pre-close checks run through explicit verification gates.
+
+**Antigravity adapter:**
+- Desktop app plugins (`rules/AGENTS.md` and a session hook) or CLI rules load the core rules and nearest project `AGENTS.md`, with MCP connections scoped via an explicit per-connection tool allowlist.
+- The plan file is written to `plans/.../plan.md`, naming the generator, inputs, and reviewers explicitly.
+- Explicit separate or sequential reviewer invocations each write their critiques to sibling files.
+
 **Copilot adapter:**
 - The plan file is produced by explicit invocation of `plan-first.prompt.md`, which writes to `plans/.../plan.md`.
 - Each reviewer is invoked by explicit `/prompt-name` calls in chat, or via agent mode in sequence.
 - Sub-agent-style parallelism requires agent mode; otherwise reviewers run sequentially with temp files between steps.
 
-Both runtimes produce the same durable artefacts in `plans/`. The runtime-neutrality reviewer checks that no plan file or generator contains runtime-specific syntax.
+All four runtimes produce the same durable artefacts in `plans/`. The runtime-neutrality reviewer checks that no plan file or generator contains runtime-specific syntax.
 
 ## What the Tier 1 method reviewer checks
 
@@ -193,7 +206,7 @@ Both runtimes produce the same durable artefacts in `plans/`. The runtime-neutra
 - Are plan files produced before generator invocations, or reconstructed after?
 - Does every generator invocation have a paired reviewer invocation visible in the plan file?
 - Are draft versions durable (saved as files) rather than ephemeral (chat bubbles)?
-- Do loops converge within three or four iterations?
+- Do loops stop within their approved round limit and preserve unresolved findings?
 - Are reviewers producing real findings with real failure conditions, or rubber-stamping?
 - Are any generators in use without a paired reviewer?
 
@@ -204,4 +217,4 @@ Both runtimes produce the same durable artefacts in `plans/`. The runtime-neutra
 - [intent-readiness-separation.md](intent-readiness-separation.md): the third cross-cutting principle
 - `templates/plans-folder-convention.md`. the folder layout convention
 - `prompts/reviewers/method-reviewer.md`. the Tier 1 reviewer that audits the loop
-- `adapters/claude-code/README.md` and `adapters/copilot/README.md`. runtime-specific mechanics
+- `adapters/claude-code/README.md`, `adapters/codex/README.md`, `adapters/antigravity/README.md`, and `adapters/copilot/README.md`. runtime-specific mechanics

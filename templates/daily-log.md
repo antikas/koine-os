@@ -89,7 +89,8 @@ Use `##` headers for distinct threads of work. A day might have:
 
 ## Cross-project
 
-- MODIFIED: VAULT_INDEX.md. new section```
+- MODIFIED: INDEX.md. new section
+```
 
 ### Delta summaries per thread
 
@@ -100,7 +101,7 @@ Each thread section can optionally end with a delta summary listing what changed
 Threads can end with a status marker that summarises where the work stands at day's end:
 
 ```
-STATUS: Session E complete. Session F pending. Awaiting approval before continuing.
+STATUS: Session E complete. Session F pending. Pending review before continuing.
 ```
 
 Future readers scan status markers to find the handoff state at day's end.

@@ -1,6 +1,6 @@
 ---
 name: Method Documents Index
-description: Index of the Koine-OS method documents (five numbered stages plus three thematic documents) plus reference material
+description: Index of the Koine-OS method documents (five numbered stages plus six thematic documents) plus reference material
 type: index
 tags:
   - type/index
@@ -11,7 +11,7 @@ aliases:
 
 # Method documents
 
-The Koine-OS method is five numbered stages plus three thematic documents that cut across every stage. Recommended reading order: [00-overview.md](00-overview.md) first for the at-a-glance map; then the five numbered stages in order (01 through 05); then the three thematic documents alongside (not after, they cut across every stage so a return reading is normal).
+The Koine-OS method is five numbered stages plus six thematic documents that cut across every stage. Recommended reading order: [00-overview.md](00-overview.md) first for the at-a-glance map; then the five numbered stages in order (01 through 05); then the six thematic documents alongside (not after, they cut across every stage so a return reading is normal).
 
 ## The five numbered stages
 
@@ -26,8 +26,11 @@ The Koine-OS method is five numbered stages plus three thematic documents that c
 Read alongside the stages, not after them.
 
 - [the-koine-loop.md](the-koine-loop.md), the operating rhythm. Plan, generate, review, revise, loop. Every significant artefact passes through one cycle.
-- [knowledge-discipline.md](knowledge-discipline.md), the eleven knowledge disciplines that keep an instance's state coherent over time
+- [knowledge-discipline.md](knowledge-discipline.md), the twelve knowledge disciplines that keep an instance's state coherent over time
 - [intent-readiness-separation.md](intent-readiness-separation.md), the principle that decision and capability are separate state machines
+- [project-lifecycle.md](project-lifecycle.md), how a project moves from incubation in the knowledge base to graduation into a build repository without evacuating the reasoning
+- [instruction-inheritance.md](instruction-inheritance.md), the four-layer instruction stack (universal core, repository AGENTS.md, thin per-runtime shims, shared .agents/skills) and why standing rules stay out of vendor memory
+- [harness-decoupling.md](harness-decoupling.md), how logic, enforcement, and tools stay apart behind one harness port with swappable execution lanes and tool-server safety boundaries
 
 ## Reference
 

@@ -21,6 +21,7 @@ Used across every instance regardless of stage or skill.
 - [daily-log.md](daily-log.md), the daily log file shape (append-only flight recorder)
 - [archive-header.md](archive-header.md), the provenance header prepended to archived files (archive-not-delete discipline)
 - [plans-folder-convention.md](plans-folder-convention.md), the nine-section plan-file shape and folder layout for the Koine Loop audit trail
+- [capability-doc.md](capability-doc.md), the six-part content contract for a durable capability doc projected at close-out (Discipline 12)
 
 ## Instance-shape templates
 

@@ -23,8 +23,8 @@ Raw material lands here awaiting compilation into refined artefacts. Sources are
 
 ## What does not
 
-- The lab's own outputs (specs, contracts, decision log entries) — those have their own homes
-- Working artefacts in progress — those live in `plans/<topic>/draft-v*.md`
+- The lab's own outputs (specs, contracts, decision log entries): those have their own homes
+- Working artefacts in progress: those live in `plans/<topic>/draft-v*.md`
 
 ## Layout
 
@@ -43,4 +43,4 @@ The lab compiles the inbox at each monthly governance meeting. Discipline 9 (sou
 ## Related files
 
 - [seed-brief-marcus-feld.md](seed-brief-marcus-feld.md), example source referenced by `koine-loop-run/plan.md`
-- [../../../method/knowledge-discipline.md](../../../method/knowledge-discipline.md), discipline 9 (sources inbox) — pack-side
+- [../../../method/knowledge-discipline.md](../../../method/knowledge-discipline.md), discipline 9 (sources inbox), pack-side

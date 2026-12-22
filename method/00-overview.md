@@ -30,7 +30,7 @@ Think of the pack as a factory for team operating systems. Given a real team, it
 
 These apply across every stage and every instance. They are not optional and they are not negotiable per-team.
 
-- **Knowledge discipline:** eleven small rules about how the team's documentation is organised, from single-source-of-truth at one end to forcing-function discipline at the other. They are the write-time hygiene rules that stop a team OS from rotting over time. See [knowledge-discipline.md](knowledge-discipline.md) for the full list with definitions.
+- **Knowledge discipline:** twelve small rules about how the team's documentation is organised, from single-source-of-truth at one end to forcing-function discipline at the other. They are the write-time hygiene rules that stop a team OS from rotting over time. See [knowledge-discipline.md](knowledge-discipline.md) for the full list with definitions.
 - **Intent and readiness are separate states:** a thing being decided is not the same as a thing being available. Most teams conflate the two and lose the trust of the people they serve when "decided" turns out not to mean "usable". The pack tracks both separately, exposes the gap between them, and ties the gap report to a regular team ritual. See [intent-readiness-separation.md](intent-readiness-separation.md).
 
 ## Optional core principles
@@ -66,13 +66,13 @@ Every generator ships with at least one reviewer. All iterations are committed a
 
 - Stage 1 uses `prompts/bootstrap-interview.md` and `prompts/artefact-archaeology.md`, plus `templates/artefact-map.md`
 - Stage 2 uses prompts generated from the same interview, plus `templates/skill-candidate.md`
-- Stage 3 uses `templates/context-hierarchy.md`, `templates/frontmatter.md`, and whichever adapter wires the result into the target runtime (`adapters/claude-code/` or `adapters/copilot/`)
+- Stage 3 uses `templates/context-hierarchy.md`, `templates/frontmatter.md`, and whichever adapter wires the result into the target runtime (`adapters/claude-code/`, `adapters/codex/`, `adapters/antigravity/`, or `adapters/copilot/`)
 - Stage 4 uses `templates/forcing-function-registry.md`
 - Stage 5 uses `prompts/extract-learning.md` and `templates/plans-folder-convention.md`
 
 ## Stop points
 
-The method has explicit stop points at the end of each stage. Do not proceed without a human review. The pack enforces this by:
+The team lead reviews each stage handoff. Check whether the lead has already accepted this version and the proposed next stage. Reuse that decision within scope. A draft revision inside an approved stage needs another human decision only when the plan requires one or the scope changes. The handoff uses these records.
 
 - Producing plan files at each stage boundary, committed to `plans/`, that the team lead must explicitly approve before the next stage begins
 - Tier 1 reviewers running at Stage 3 (MVO ready for dog-fooding), Stage 4 (forcing function and handoff ready for live use), and Stage 5 (feedback loop has produced at least one core change candidate)
@@ -87,6 +87,6 @@ The method has explicit stop points at the end of each stage. Do not proceed wit
 
 ## Runtime and domain neutrality
 
-The method itself works regardless of which AI tool you use (Claude Code, GitHub Copilot, future tools) and regardless of what kind of team you have (PM, architecture, data, legal, research, ops, anything). Tool-specific bits live in the adapters folder; team-specific bits live in your own instance and the worked examples; the method itself is neutral.
+The method itself works regardless of which AI tool you use (Claude Code, Codex, Antigravity, GitHub Copilot, future tools) and regardless of what kind of team you have (PM, architecture, data, legal, research, ops, anything). Tool-specific bits live in the adapters folder; team-specific bits live in your own instance and the worked examples; the method itself is neutral.
 
-How the neutrality rule is applied to different surfaces of the pack (architectural surfaces are strictly checked; editorial surfaces allow author-vault examples) is documented in `prompts/reviewers/runtime-neutrality-reviewer.md` under the *two-layer rule*.
+How the neutrality rule is applied to different surfaces of the pack (architectural surfaces are strictly checked; editorial surfaces allow worked examples) is documented in `prompts/reviewers/runtime-neutrality-reviewer.md` under the *two-layer rule*.

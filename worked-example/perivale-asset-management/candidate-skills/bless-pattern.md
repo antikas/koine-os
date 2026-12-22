@@ -19,10 +19,10 @@ An emerging pattern has been seen three or more times in the lab's work. This sk
 
 ### Inputs
 
-- **`candidate`:** the candidate file under [../patterns/candidates/](../patterns/candidates/). Conventionally `patterns/candidates/<pattern-name>.md`.
+- **`candidate`:** the candidate file under `patterns/candidates/`. Conventionally `patterns/candidates/<pattern-name>.md`.
 - **`instantiations`:** at least three pointers to files or commits where the pattern was instantiated.
-- **`reference_implementation_path`:** the path under [../reference-implementations/](../reference-implementations/) where the reference implementation lives, or `null` if it does not yet exist (in which case the skill halts and returns "reference implementation required before blessing").
-- **`catalogue`:** [../patterns/catalogue.md](../patterns/catalogue.md), so the new pattern can be added alongside existing blessed patterns.
+- **`reference_implementation_path`:** the path under `reference-implementations/` where the reference implementation lives, or `null` if it does not yet exist (in which case the skill halts and returns "reference implementation required before blessing").
+- **`catalogue`:** `patterns/catalogue.md`, so the new pattern can be added alongside existing blessed patterns.
 - **`adr_template`:** the pattern ADR template at `templates/pattern-adr.md`.
 
 ### Transformation

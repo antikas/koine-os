@@ -3,11 +3,15 @@ name: koine-bootstrap-interview
 description: Interview a team lead to produce an initial artefact map for a new Koine-OS instance, Stage 1 of the method
 ---
 
+> Worked example wrapper body. Copy this file into `.claude/skills/koine-bootstrap-interview/SKILL.md` (`.claude/skills/<name>/SKILL.md`) in your instance.
+
 # koine-bootstrap-interview
 
 Thin Claude Code wrapper around the Koine-OS bootstrap-interview neutral prompt. The authoritative content lives in the source file below, do not duplicate it here.
 
-**Source:** `koine-os/prompts/bootstrap-interview.md`**Paired reviewer(s):** `koine-os/prompts/reviewers/method-reviewer.md`**Specification declared by:** the source prompt's frontmatter and body
+**Source:** `koine-os/prompts/bootstrap-interview.md`
+**Paired reviewer(s):** `koine-os/prompts/reviewers/method-reviewer.md`
+**Specification declared by:** the source prompt's frontmatter and body
 **Output path convention:** `plans/YYYY-MM-DD-bootstrap/draft-v<N>.md`
 **Method stage:** Stage 1, Artefact Archaeology (see `koine-os/method/01-artefact-archaeology.md`)
 
@@ -17,7 +21,7 @@ When this skill is invoked:
 
 1. Read the source neutral prompt in full
 2. Confirm the invocation has the required inputs: team name, team lead identity, one to two weeks of real team output (document lists, PR histories, or similar)
-3. If inputs are missing, halt and ask the team lead to name them explicitly
+3. Resolve required inputs from the request, approved plan and authorised sources. Ask only about a missing or ambiguous required fact. Keep independent steps moving.
 4. Apply the prompt's transformation: conduct the structured interview, produce an artefact map
 5. Write output to `plans/YYYY-MM-DD-bootstrap/draft-v1.md`
 6. Return a pointer to the output file and an invocation record for the plan file

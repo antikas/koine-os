@@ -19,10 +19,16 @@ These six are the universal Tier 1 set. Every Koine-OS instance runs them.
 
 - [method-reviewer.md](method-reviewer.md), audits compliance with the Koine Loop, plan-before-generator, durable drafts, paired-reviewer-present, explicit output paths
 - [ownership-forcing-function-reviewer.md](ownership-forcing-function-reviewer.md), audits named owners, deputies, forcing-function cadence, first-cycle audit trail
-- [knowledge-discipline-reviewer.md](knowledge-discipline-reviewer.md), audits the eleven knowledge disciplines on an instance
+- [knowledge-discipline-reviewer.md](knowledge-discipline-reviewer.md), audits the twelve knowledge disciplines on an instance
 - [context-architecture-reviewer.md](context-architecture-reviewer.md), audits root context size, INDEX coverage, the five-minute navigability test
 - [runtime-neutrality-reviewer.md](runtime-neutrality-reviewer.md), audits leakage of runtime-specific syntax across neutral surfaces (method, prompts, templates)
 - [writing-quality-reviewer.md](writing-quality-reviewer.md), audits AI fingerprints, practitioner voice, credential calibration, prior art
+
+## Paired Tier 2 reviewers
+
+Reviewers paired with a single generator. Run alongside the Tier 1 set in any plan that invokes the paired generator.
+
+- [compile-source-reviewer.md](compile-source-reviewer.md), audits a compile-source invocation against the spec's verification criteria and the Discipline 9 enactment (per-invocation, not instance-wide)
 
 ## Optional-primitive reviewers
 

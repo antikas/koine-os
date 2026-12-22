@@ -19,7 +19,7 @@ Loads when the active file is under `patterns/`.
 A candidate is eligible for blessing when **all** of the following hold:
 
 1. **Three or more independent instantiations** exist in the team's work. "Independent" means not copy-paste: at least three distinct contexts where the pattern solved the problem.
-2. **A reference implementation exists** under [reference-implementations/](../reference-implementations/). Blessing without an implementation is forbidden.
+2. **A reference implementation exists** under `reference-implementations/`. Blessing without an implementation is forbidden.
 3. **A migration guide is written** for any prior uses that predate the blessing. If no prior uses exist, the guide says so explicitly.
 4. **An ADR is drafted** and has passed through the Koine Loop (plan → draft → reviewers → revised → clean).
 

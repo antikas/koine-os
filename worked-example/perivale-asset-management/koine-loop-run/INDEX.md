@@ -31,4 +31,4 @@ Two iterations. The loop converged on draft-v2; no third iteration was needed. T
 ## Related files
 
 - [../candidate-skills/spec-new-data-product.md](../candidate-skills/spec-new-data-product.md), the generator
-- [../../../method/the-koine-loop.md](../../../method/the-koine-loop.md), the loop convention — pack-side
+- [../../../method/the-koine-loop.md](../../../method/the-koine-loop.md), the loop convention, pack-side
