@@ -37,7 +37,7 @@ The current snapshot of client portfolio positions, as of the most recent market
 
 **Primary key:** `(position_date, portfolio_id, instrument_id)`
 
-**SLA:** available by **18:00 UK business day T+0**, subject to upstream delay propagation rules declared in the `holdings-daily` contract. Intraday refreshes are on a best-effort basis and do not carry an SLA.
+**SLA:** available by **18:00 UK business day T+0**, subject to upstream delay propagation rules declared in the `holdings-daily` contract. This version provides one daily delivery.
 
 ## Upstream dependencies
 
@@ -50,23 +50,23 @@ The current snapshot of client portfolio positions, as of the most recent market
 
 - **Client Reporting team**, lead Marcus Feld (`@marcus`). Uses the product to produce daily client position statements. Target adoption: month of go-live.
 - **Compliance Monitoring team**, lead Yusuf Al-Rashid (`@yusuf`). Uses the product for concentration and exposure-limit checks. Target adoption: month of go-live.
-- **Intraday Risk team**, lead Elena Vasquez (`@elena`). Uses the product for intraday risk aggregation. Target adoption: month of go-live. (The Overnight Risk and Stress Testing teams are not in scope for v1.0.)
+- **Intraday Risk team**, lead Elena Vasquez (`@elena`). Uses the daily positions as the starting point for the next business day's risk calculations. Target adoption: month of go-live. (The Overnight Risk and Stress Testing teams are not in scope for v1.0.)
 
 ## Data-quality rules
 
 1. **Uniqueness:** the primary key `(position_date, portfolio_id, instrument_id)` is unique. Test declared: `unique` on primary key (standard dbt test).
 2. **Referential integrity:** every `portfolio_id` resolves to a `client-master` entry; every `instrument_id` resolves to an `instrument-master` entry. Tests declared: `relationships` on both foreign keys (standard dbt tests).
-3. **Non-zero quantities:** quantities are non-zero for every row (zero-quantity positions are filtered out at the `stg_` stage). Test declared: dbt singular test `test_holdings_current_nonzero_quantity.sql` asserting `count(*) where quantity = 0` returns zero rows on the published model.
+3. **Non-zero quantities:** quantities are non-zero for every row (zero-quantity positions are filtered out at the `stg_` stage). Test declared: dbt singular test `test_holdings_current_nonzero_quantity.sql` which selects rows where `quantity = 0`. The test passes when it finds no rows in the published data.
 4. **Currency-market-value consistency:** `market_value` is denominated in `currency`. Reconciles against `valuations-daily` to within 0.01 of the rounded value on the same `position_date`. Test declared: custom test `test_holdings_current_valuation_reconcile.sql`.
 5. **Completeness:** every portfolio in `client-master` that is marked `active` has at least one position row on any given `position_date` (catches upstream data outages). Test declared: custom test `test_holdings_current_completeness.sql`.
 
 ## Applicable patterns
 
-- **`snapshot-from-event-series`** (blessed 2026-01-14, ADR-014). The `holdings-current` snapshot is reconstructed daily from the `holdings-daily` event series plus intraday movements. Reference implementation under `reference-implementations/snapshot-from-event-series/`.
+- **`snapshot-from-event-series`** (blessed 2026-01-14, ADR-014). The `holdings-current` snapshot is reconstructed daily from the `holdings-daily` event series plus intraday movements. The fictional firm keeps the reference implementation in its own code library, outside this worked example.
 
 ## Open questions
 
-- **Should the contract carry an `as_of_timestamp` field to distinguish intraday refreshes from the end-of-day snapshot, or should intraday be a separate product?** Owner: Priya Raman. Target resolution: the next monthly platform governance meeting. If not resolved by then, the spec lands at v1.0 without the field and intraday becomes a v2.0 consideration.
+- **Should the contract carry an `as_of_timestamp` field to distinguish intraday refreshes from the end-of-day snapshot, or should intraday be a separate product?** Owner: Priya Raman. Target resolution: the platform governance meeting on 13 May 2026. If not resolved by then, the spec lands at v1.0 without the field and intraday becomes a v2.0 consideration.
 
 ## Handoff to reference implementation
 

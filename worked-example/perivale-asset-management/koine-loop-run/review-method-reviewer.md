@@ -28,7 +28,7 @@ The method-reviewer audits whether the Koine Loop is being applied correctly. It
 
 ### Check 2, generator invocation is recorded
 
-**PASS.** The plan names `spec-new-data-product` as the generator. The draft's frontmatter declares the same generator as author.
+**PASS.** The plan names `spec-new-data-product` as the generator. The Author line in the draft names Callum Diaz and the same generator.
 
 ### Check 3, output is a durable file, not a chat bubble
 

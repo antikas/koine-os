@@ -127,6 +127,65 @@ Subsequent snapshot updates follow the same pattern. A new snapshot is a new cop
 └── koine-os-instance.md               # declares this as an instance, records version
 ```
 
+## Optional end-of-turn check
+
+[`../handback_gate.py`](../handback_gate.py) is an opt-in `Stop` hook. It reads the last reply and asks the agent to continue once when that reply clearly hands authorised work back, asks for routine permission or leaves independent work waiting on an unrelated decision. The rule it supports is in the [working method](../../contracts/working-method-and-owner-gates.md#decisions-and-owner-gates). Nothing in this pack enables it. The event interface is described in the [runtime hook reference](https://code.claude.com/docs/en/hooks#stop).
+
+### Set it up
+
+1. Save the script at a stable absolute path outside any temporary folder. It needs Python 3 and nothing else.
+2. Choose the settings file for the scope you want: `.claude/settings.json` for a shared project, `.claude/settings.local.json` for your own use in one project, or your user-level Claude Code settings file. Copy the current file to a backup beside it. If there is no file yet, note that instead.
+3. Add the handler beside any existing `Stop` handlers. Keep every other key and hook. In this example `existing-stop-command` stands for a handler you already have; leave that entry out if you have none.
+
+```json
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "existing-stop-command"
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"/absolute/path/to/handback_gate.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+   Replace the placeholder and keep the escaped quotes so a path with spaces works. Where Python 3 has another name, such as `py -3` on Windows, use that name. Keep the handler synchronous: a background handler cannot return a decision in time.
+4. Test the command with synthetic payloads. The first prints a `block` decision and the second prints `{}`. Both exit zero.
+
+```sh
+printf '%s' '{"hook_event_name":"Stop","stop_hook_active":false,"last_assistant_message":"Please run the tests."}' | python3 "/absolute/path/to/handback_gate.py"
+printf '%s' '{"hook_event_name":"Stop","stop_hook_active":false,"last_assistant_message":"The change is complete and all tests pass."}' | python3 "/absolute/path/to/handback_gate.py"
+```
+
+5. Start a new session and open `/hooks` to confirm that the `Stop` handler is listed. Review project hooks before you accept them, because they run with your user permissions.
+
+### Remove it
+
+Restore the backup if nothing else in the settings file has changed since. Otherwise delete only this handler and keep later edits. If the file did not exist before, delete it. Start a new session, confirm in `/hooks` that the handler is gone and your earlier hooks remain, then delete the script.
+
+### What it can and cannot do
+
+- Its only evidence is the wording of the last reply. It cannot inspect live work, read the session, know what the user intended or tell whether a claim is true. It can miss a handback or question a legitimate reply.
+- It cannot ask the user a question, grant approval, prevent a forced stop or guarantee completion. A block repeats one fixed instruction and never quotes the reply.
+- It allows the stop whenever `stop_hook_active` is true, so it adds at most one continuation per stop. It also allows other events, including `SubagentStop`, and any invalid, empty or oversized input.
+- A user interruption happens outside `Stop` and always stands. A reply that acknowledges a cancellation is allowed unless it also hands back or defers separate work.
+- It suits interactive sessions that carry out work. Leave it off for sessions that mainly discuss, plan or advise.
+- The agent follows the working method throughout the task, with or without this check.
+
 ## Anti-patterns specific to Claude Code
 
 - **Relying on auto-invoke in production:** The 70 percent rate is good for interactive exploration; it is not good for a reviewed Koine Loop cycle. Name skills explicitly in plan files.
@@ -140,6 +199,7 @@ Subsequent snapshot updates follow the same pattern. A new snapshot is a new cop
 - [skills/example-bootstrap-interview.md](skills/example-bootstrap-interview.md): a worked example
 - [../../method/the-koine-loop.md](../../method/the-koine-loop.md): the loop this adapter runs
 - [../../method/instruction-inheritance.md](../../method/instruction-inheritance.md): four-layer instruction stack and shared skills
+- [../handback_gate.py](../handback_gate.py): the optional end-of-turn check
 - [../INDEX.md](../INDEX.md): index of all runtime adapters
 - [../codex/README.md](../codex/README.md): the Codex adapter, for comparison
 - [../antigravity/README.md](../antigravity/README.md): the Antigravity adapter, for comparison

@@ -19,7 +19,9 @@ aliases:
 
 The delivery contract is versioned. The composition layer and each runtime declare the contract version they implement. On session open the composition layer checks compatibility; if incompatible, the session does not start and a refusal trace records the mismatch.
 
-Versioning uses semantic versioning (major.minor.patch) applied with the following mapping to contract semantics:
+Treat each quoted two-part version as having patch zero. For example, compare `"1.0"` as `"1.0.0"` for both the descriptor and the composition window. Compare the numeric components in order. Keep existing descriptors as written.
+
+Versioning uses semantic versioning (major.minor.patch). The following rules apply.
 
 - **Major bump (`N.x.x` to `(N+1).x.x`):** breaking change to the schema. Fields added that are required; fields removed; enum values removed; semantics of a field changed in a way existing runtimes would misinterpret.
 - **Minor bump (`x.M.x` to `x.(M+1).x`):** backward-compatible addition. New optional field, new enum value that existing runtimes may ignore safely, new preset definition, new capability whose absence degrades gracefully.

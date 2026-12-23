@@ -66,6 +66,8 @@ Refusal happens at a narrow boundary: when the composition layer cannot compose 
 | `skill-invocation` | Pre-close chains fire on explicit skill invocation. Caller notified of dependency. |
 | `none` | Pre-close principles fire advisorily at `session_open` (as context to consider throughout); no gate at close. Caller notified. |
 
+An optional end-of-turn check, such as [`handback_gate.py`](../adapters/handback_gate.py) on a `Stop` event, does not change the declared value. It inspects the wording of one reply and runs no pre-close principles or reviewer chains. A runtime without that event, or without the check installed, relies on the agent following the [working method](working-method-and-owner-gates.md#decisions-and-owner-gates) throughout the task.
+
 ### `tool_protocol`
 
 | Declared value | Behaviour |

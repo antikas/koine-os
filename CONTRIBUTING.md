@@ -62,9 +62,7 @@ example, adapters for Claude Code, Codex, Antigravity, and GitHub Copilot,
 and scaffolding for plans, daily logs, learnings, and status. It does not contain:
 
 - The author's private working vault.
-- The memory and composition architecture that sits alongside the pack
-  in the private environment. A later public version may include this
-  when it stabilises.
+- The author's private data and service configuration. The [memory guide](docs/memory-and-composition-overview.md) describes how to use koine-memory, which is available separately.
 - Any derivative pack built for a specific employer.
 - Any worked example from a real team.
 

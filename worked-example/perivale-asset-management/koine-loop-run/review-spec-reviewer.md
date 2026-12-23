@@ -31,7 +31,7 @@ The eight verification criteria declared in [`candidate-skills/spec-new-data-pro
 **FAIL.**
 
 - **Finding.** The SLA is "available by end of business day T+0". "End of business day" is ambiguous, specifically in an asset-management context where teams operate across London, New York, and Singapore market hours.
-- **Required change.** Restate the SLA with an unambiguous wall-clock time in a named timezone, and reference the upstream delay propagation rules. Example of acceptable: "18:00 UK business day T+0, subject to upstream delay propagation rules declared in the `holdings-daily` contract; intraday refreshes do not carry an SLA."
+- **Required change.** Ask Callum to confirm the time and time zone with the people responsible for delivery. The [original request](../sources/seed-brief-marcus-feld.md) suggests 19:00 GMT. That is a proposal. Cite the terms for delays in the daily input file.
 
 ### Criterion 3, upstream dependencies are named data products, not source-system hand-waves
 
@@ -42,7 +42,7 @@ The eight verification criteria declared in [`candidate-skills/spec-new-data-pro
 **FAIL.**
 
 - **Finding.** Two of the three downstream consumers are named teams with named leads ("Client Reporting team, lead Marcus Feld"; "Compliance Monitoring team, lead Yusuf Al-Rashid"). The third is "The risk team", which names a role, not a team. The Perivale data organisation in fact has three risk-adjacent teams (Intraday Risk, Overnight Risk, Stress Testing), each with a different lead.
-- **Required change.** Name the specific team and its lead with a handle. Based on the brief, the intended consumer is Intraday Risk; confirm with the brief author and amend.
+- **Required change.** Name the specific team and its lead with a handle. The brief does not identify a risk team. Ask Marcus Feld which team he means before naming it.
 
 ### Criterion 5, every data-quality rule has a matching test
 

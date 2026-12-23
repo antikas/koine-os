@@ -1,116 +1,61 @@
 ---
-name: Koine-OS Architecture Overview
-description: Complete cold-reader overview of the Koine-OS architecture, covering the five stages, twelve disciplines, Koine Loop, project lifecycle, instruction stack, delivery contract, three-layer separation, and companion repositories
+name: Choosing work for an AI coworker
+description: How to give an AI coworker the context and tools to do a job and check the result.
 type: guide
-tags:
-  - type/guide
-  - project/koine-os
-  - scope/architecture
-aliases:
-  - Architecture Overview
-  - Koine-OS Architecture
 ---
 
-# Koine-OS architecture overview
+# Choose a job for your AI coworker
 
-This guide explains how Koine-OS works from first principles for a reader with no prior context. It shows how the method, knowledge disciplines, instruction layers, runtime contracts, and companion repositories fit together as one operating system for human-agent teams.
+Look for work you repeat and know how to check. If you work on your own, pick something that takes time away from work only you can do. In a team, look for a job that usually waits for one person to be available.
 
-## Vocabulary
+## Start with work you already have
 
-- **Team OS (instance)** is a team's forked repository holding its shared context, knowledge registers, skills, and governance rituals.
-- **Generator** is a runtime-neutral prompt that drafts one named artefact from declared inputs.
-- **Reviewer** is a paired prompt that audits a generator's draft against explicit pass/fail criteria.
-- **Koine Loop** is the operating rhythm that turns a brief into a reviewed artefact: plan, generate, review, revise, and promote.
-- **Forcing function** is an existing team ritual that triggers operating-system updates on a fixed cadence so the OS does not rot.
-- **Harness port** is the adapter boundary through which workflows invoke an AI runtime without depending on vendor-specific syntax.
-- **Delivery capability contract** is the schema a runtime uses to declare what hooks, tools, and isolation features it supports.
+Put a recent request beside the result you accepted. Identify the sources you used and the decisions you had to make. If the job depends on a fact that only you know, write it down or explain where to look it up. Give a colleague or an assistant the same request and see where they need help.
 
-## What problem Koine-OS solves
+Choose the tools you would trust with each part of the job. Use code to calculate totals, compare records and enforce permissions. Save the cases that have gone wrong in the past and make sure your checks catch them. Give the coworker the results so it can investigate exceptions and explain what needs a decision.
 
-AI models have collapsed the cost of producing a first draft, shifting the team's scarce resource from drafting to judging. Teams that bolt AI onto unchanged processes produce more drafts, including plausible-looking errors that slip past review. Teams that capture context once, draft against it, audit drafts against named criteria, and tie maintenance to existing rituals compound quality over time.
+For a team, the [interview](../prompts/bootstrap-interview.md) produces a list of recurring outputs and who uses them. The method calls this an [artefact map](../method/01-artefact-archaeology.md). Pick work that would otherwise wait for a particular person to return. The [continuity exercise](../method/02-bus-factor-audit.md) helps you find it.
 
-Koine-OS is a copy-and-own pack of markdown methods, prompts, templates, contracts, and runtime adapters. There is no server to host and no binary to install. A team copies the pack into its own repository, runs a structured bootstrap, and owns the resulting operating system.
+## Write the instructions and try them
 
-## The five-stage factory
+The [Perivale example](../worked-example/perivale-asset-management/README.md) follows a fictional investment firm as its teams agree when a daily file will arrive. A deadline of “end of day” can sound precise until you find out the teams work in different time zones.
 
-Koine-OS builds a team operating system in five ordered stages, documented in [../method/00-overview.md](../method/00-overview.md):
+For the first file, give the assistant the agreed delivery terms and the list of teams that will use it. Ask it to write a specification. Tell it to flag missing information, including any promise that nobody has confirmed.
 
-1. **Artefact archaeology ([../method/01-artefact-archaeology.md](../method/01-artefact-archaeology.md)):** map what the team already produces, who consumes each artefact, and where the supporting context lives.
-2. **Bus-factor audit ([../method/02-bus-factor-audit.md](../method/02-bus-factor-audit.md)):** rank candidate skills by continuity risk, asking what knowledge would be lost if a key person left tomorrow.
-3. **Minimum viable OS ([../method/03-minimum-viable-os.md](../method/03-minimum-viable-os.md)):** ship three to five paired skills, a thin root context file, named owners, and one forcing function, then stop expanding until the loop runs in practice.
-4. **Forcing-function handoff ([../method/04-forcing-function-handoff.md](../method/04-forcing-function-handoff.md)):** bind OS updates to a recurring meeting or delivery ritual that the team already cannot skip.
-5. **Factory feedback loop ([../method/05-factory-feedback-loop.md](../method/05-factory-feedback-loop.md)):** review the running instance every four weeks to prune unused skills and lift generic patterns back into the core method.
+Save the instructions with the job. A reusable set of instructions for producing a particular result is a **skill**. The [skill template](../templates/skill-template/README.md) gives you a place to record the inputs and the result you expect.
 
-## The twelve knowledge disciplines
+Give another person or a fresh assistant the draft and the same evidence. Include these review questions.
 
-Stateless AI sessions lose context every time a chat ends. Koine-OS treats documentation as infrastructure through twelve cross-cutting disciplines in [../method/knowledge-discipline.md](../method/knowledge-discipline.md), grouped into four mutually reinforcing layers:
+- Could two readers put different times in their calendars and both be following the agreement?
+- Can the author name the people waiting for the file?
+- How would the team detect a missing investment?
 
-- **Trustworthy history:** single source of truth (Discipline 1), archive-not-delete with provenance headers (Discipline 2), and delta-notated commit messages using ADDED, MODIFIED, and REMOVED (Discipline 3).
-- **Navigability:** required YAML frontmatter (Discipline 4), nested `INDEX.md` drill-down maps passing a five-minute navigability test (Discipline 6), and a volatile-state status dashboard read first in every session (Discipline 7).
-- **Compounding knowledge:** append-only daily logs (Discipline 5), cross-cutting learnings with their own index (Discipline 8), and a sources inbox where raw material is compiled before working prompts read it (Discipline 9, backed by [../prompts/compile-source.md](../prompts/compile-source.md)).
-- **Ongoing alignment with reality:** ritual-bound forcing functions (Discipline 10), intent-readiness separation tracking decisions separately from operational availability (Discipline 11, [../method/intent-readiness-separation.md](../method/intent-readiness-separation.md)), and work-record versus durable-knowledge separation (Discipline 12, backed by [../prompts/capability-project.md](../prompts/capability-project.md)).
+Ask for the exact words behind each finding. Agree the deadline with the responsible person and revise the draft. Repeat the checks against the revision. Keep the agreed specification where its users look for it and retain the earlier drafts with the reviews.
 
-Discipline 12 closes the output boundary: dated plans and build logs record what happened in order, while capability docs hold what is true right now. At the close-out of capability-changing work, the team projects durable facts out of the work-record into a current-state doc and links the work-record to it.
+Koine-OS calls that process the [Koine Loop](../method/the-koine-loop.md). You can read [the drafts and verdicts together](../worked-example/perivale-asset-management/koine-loop-run/INDEX.md).
 
-## The Koine Loop
+## Keep the instructions useful
 
-Every significant artefact moves through the same loop, defined in [../method/the-koine-loop.md](../method/the-koine-loop.md):
+At the next meeting where the team reviews changes to its files, look at what people had to ask after the last review. If the same question comes up again, change the instructions or the check that missed it. Give someone responsibility for keeping each one current.
 
-1. Write a plan file under `plans/YYYY-MM-DD-<topic>/plan.md` naming the generator, inputs, reviewers, output path, and iteration cap.
-2. Run the generator to produce `draft-v1.md`.
-3. Run the paired Tier 1 and domain reviewers to produce structured `PASS` or `FAIL` verdicts with findings.
-4. Revise the draft until every required reviewer passes.
-5. Promote the clean artefact to its permanent home and leave the plan folder as the audit trail.
+The [adoption guide](../method/03-minimum-viable-os.md) explains how to start with a few jobs. The [handover guide](../method/04-forcing-function-handoff.md) ties the updates to work the team already does. Every four weeks, [review what people used](../method/05-factory-feedback-loop.md) and retire instructions that no longer help.
 
-Generators never ship without paired reviewers. Keeping plan, draft, and review files on disk makes quality reviewable by both humans and agents.
+## Know where to look for a fact
 
-## Project lifecycle: incubate, graduate, operate
+Keep the agreement with the team that owns it. Use the delivery system to check whether today's file arrived. A copy of last month's notes can explain why the deadline changed. The [guide to sources](memory-and-composition-overview.md) explains the difference.
 
-A team OS sits upstream of the build repositories it spawns. [../method/project-lifecycle.md](../method/project-lifecycle.md) defines how a project moves from early thinking to a running codebase without hollowing out the OS:
+As a project grows, the code and tests belong with the software they describe. Keep the decisions where the team can find them. Before replacing a local explanation with a link, check that a colleague can open the destination and find the answer. See [project lifecycle](../method/project-lifecycle.md) and [keeping records](../method/knowledge-discipline.md).
 
-1. **Incubate:** early ideas, design trade-offs, research, and plans live in the OS before a build repository exists.
-2. **Graduate (seed):** when the design is ready to build, create the repository and seed it with artefacts that ship with the product (code, schemas, runtime specs, README). Keep the design rationale, rejected options, and cross-project lineage in the OS.
-3. **Operate:** the build repository is the single source of truth for built reality; the OS holds ongoing reasoning and next-increment planning; federation indexes the repository back into shared recall so the brain sees built code and data as well as prose.
+## For teams building software
 
-The governing constraint is sequencing: never reduce an OS projection to a bare pointer before federation can index the target repository, or the team OS goes blind to the built system.
+Suppose the team builds a page showing whether the file arrived. A change to the heading might pass a quick check of the page on a phone. A fuller test could still find that the page counts the same file twice when the supplier resends it.
 
-## Four-layer instruction stack
+Run fast checks on the proposed change before merging it. Run the broader checks against a recorded version of the combined work. Keep enough evidence to reproduce the failure on that version and compare it with the last good one.
 
-Teams often run more than one AI tool across laptops, IDEs, and automated build runners. [../method/instruction-inheritance.md](../method/instruction-inheritance.md) keeps instructions from diverging across tools with four layers:
+If the old version passes the same check, prepare a reversal in a clean copy and test it. Check that the shared branch still points to the version you tested before applying the reversal. Reverting code cannot recall a message or undo a change already made to a database.
 
-1. **Universal core file:** one short document owning cross-project rules, owner gates, and decision discipline.
-2. **Repository `AGENTS.md`:** one runtime-neutral file per repository owning project facts, boundaries, build commands, and local rules.
-3. **Thin per-runtime shims:** provider-specific entry points (`CLAUDE.md` importing `@AGENTS.md`, Codex hooks and router, Antigravity desktop plugin or CLI rules, Copilot `.github/copilot-instructions.md` and `applyTo:` files) carrying mechanics only and zero duplicated prose.
-4. **Shared `.agents/skills/` tree:** one canonical directory of thin skill wrappers pointing at the neutral prompts in `prompts/`, reachable by every runtime.
+Give the person repairing the defect the original request and the failing example. An independent review should confirm that the fix meets the original need. Ask for approval to publish the exact version you tested. A change after approval needs a fresh decision.
 
-Standing behaviour rules live in Layers 1 and 2, never solely in vendor auto-memory. Isolated subagents and other runtimes do not read one tool's private memory store.
+The [working agreement](../contracts/working-method-and-owner-gates.md) describes these controls. Your team supplies the tools that run them. You can [connect different AI tools](harness-decoupling-guide.md) without changing what the team accepts.
 
-## Three layers: logic, enforcement, and tools
-
-To stay portable as harnesses and models change, [../method/harness-decoupling.md](../method/harness-decoupling.md) separates every workflow into three strict layers:
-
-- **Logic:** the deterministic sequence of steps, domain rules, and required evidence. Written once and independent of which AI tool executes it.
-- **Enforcement:** gates, validators, schemas, and tests that inspect prerequisites and evidence, then pass or refuse without embedding workflow sequencing.
-- **Tools:** variable execution mechanisms (agent harnesses, shells, trackers, file systems, model providers) reached behind a harness port.
-
-Bounded or unattended sessions add **tool-server safety**: instead of raw shell and filesystem access, the session calls named, typed operations on an external tool server that checks policy on every call and stages human-approved actions outside the proposing session.
-
-## Delivery capability contract
-
-Runtimes differ in what hooks, tool protocols, subagent mechanisms, and trace formats they expose. Rather than scattering vendor branches across prompts, Koine-OS defines a declarative contract in [../contracts/INDEX.md](../contracts/INDEX.md):
-
-- **Schema ([../contracts/delivery-capability-schema.md](../contracts/delivery-capability-schema.md)):** every runtime declares a typed capability descriptor.
-- **Presets ([../contracts/presets/INDEX.md](../contracts/presets/INDEX.md)):** five named baselines (`full`, `ide-assisted`, `tool-only`, `minimal`, `custom-deployed`) reduce boilerplate.
-- **Runtime profiles ([../contracts/runtime-profiles/INDEX.md](../contracts/runtime-profiles/INDEX.md)):** concrete descriptors for Claude Code, Codex, Antigravity (desktop and CLI), GitHub Copilot, and Claude Desktop.
-- **Graceful degradation ([../contracts/graceful-degradation.md](../contracts/graceful-degradation.md)):** explicit fallback behaviour when a runtime lacks a capability, announced at session open, with a narrow refusal boundary when safety cannot be upheld.
-- **Versioning ([../contracts/versioning.md](../contracts/versioning.md)):** semantic version negotiation between the composition layer and each runtime profile.
-
-## Companion ecosystem
-
-Koine-OS owns the team operating method, knowledge disciplines, prompts, and runtime contracts. Three public companion repositories cover adjacent operational concerns while keeping clean boundaries:
-
-- **Work tracking ([pinax-tracker](https://github.com/antikas/pinax-tracker)):** file-backed, git-native backlog and work-item tracker used as the operational source of truth for live queues and task state.
-- **Autonomous execution ([autobuild-factory](https://github.com/antikas/autobuild-factory)):** coordinated build factory that runs approved work queues through isolated builder seats, blind reviewers, and deterministic validators behind the harness port.
-- **Enterprise memory and recall ([enterprise-brain-reference-architecture](https://github.com/antikas/enterprise-brain-reference-architecture)):** reference architecture for federating prose, code, and operational data across repositories into a governed retrieval layer.
-
-Each companion is optional. A team can adopt Koine-OS alone in a single markdown repository and connect a tracker, build runner, or federated recall layer only when its scale warrants it.
+For work tracking, see [Pinax](https://github.com/antikas/pinax-tracker). [AutoBuild](https://github.com/antikas/autobuild-factory) runs approved software tasks. The [Enterprise Brain Reference Architecture](https://github.com/antikas/enterprise-brain-reference-architecture) describes how to find material across systems. Each is optional.

@@ -57,7 +57,7 @@ A markdown file with these required sections, each populated or explicitly marke
 The paired reviewer checks:
 
 1. Every contract field has type, nullability, and a one-line semantic description.
-2. The SLA is stated unambiguously ("available by 18:00 UK business day T+0" rather than "daily").
+2. Can the person waiting for the file tell exactly when it is due? Quote the commitment. If it leaves room for two answers, explain what the author needs to confirm. Check the agreed time and time zone against a decision from the people responsible.
 3. Upstream dependencies are named data products, not vague source-system references.
 4. Downstream consumers are named teams, not roles.
 5. Every data-quality rule has a matching test declared under the reference implementation's `tests/`.

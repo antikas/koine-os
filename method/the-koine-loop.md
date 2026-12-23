@@ -35,7 +35,7 @@ The frame comes from *Business Logic Outlives Technology*:
 
 Intent is where hallucination lives. A generator given intent produces plausible-looking output that may or may not be what the team actually needs, and the team cannot tell the difference without reading the output carefully and comparing against a mental model they may or may not share. A generator given a specification produces output that is either measurably correct or measurably wrong against the specification, and a reviewer can audit the match without needing to share the generator's mental model.
 
-**Specifications are the interface between the context layer and the code layer.** The context layer (the team's documented knowledge, the Koine-OS method, the templates, the discipline) shapes what the specification says. The code layer (the reviewers, the validators, the projectors) checks whether the output matches the specification. Without specifications as the interface, the two layers cannot talk to each other, and the Koine Loop collapses into a chat with a template.
+**A specification turns what you know about the work into checks you can run.** Use the records, decisions and rules that apply to the job to say what a good result looks like. Write code to check requirements with a definite answer, such as whether every invoice has a supplier identifier. Ask a person or a model to review questions that need judgement, such as whether the explanation accounts for a discrepancy.
 
 ### What a specification contains
 
@@ -117,7 +117,9 @@ Steps 3 and 4 repeat until all reviewers pass. A clean draft becomes:
 plans/YYYY-MM-DD-topic/final.md
 ```
 
-The final is then promoted out of `plans/` to its permanent home, wherever the output belongs in the instance's directory structure. The `plans/` folder retains the full history as an audit trail, never deleted, never archived.
+Before promotion, check the [working agreement](../contracts/working-method-and-owner-gates.md) and obtain any required approval. Publication needs approval for the exact revision and target. A passing review establishes quality only.
+
+The team then moves the authorised final out of `plans/` to its permanent home, wherever the output belongs in the instance's directory structure. The `plans/` folder retains the full history as an audit trail, never deleted, never archived.
 
 ## The non-negotiable conventions
 

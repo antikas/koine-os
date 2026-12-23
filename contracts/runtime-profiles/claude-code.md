@@ -67,6 +67,8 @@ Claude Code provides native lifecycle hooks, MCP tool access, environment signal
 
 Skills wrap runtime-neutral prompts through Claude Code's skill discovery. A wrapper points to its canonical prompt and declares inputs, outputs, and paired review.
 
+An operator can install the [optional end-of-turn check](../../adapters/claude-code/README.md#optional-end-of-turn-check) on the `Stop` event. It reads only the last reply and is separate from the `pre_close` capability declared above, which covers pre-close principles and reviewer chains. This profile does not assume that it is installed.
+
 ## Verification
 
 A clean-session probe passes when Claude Code can:

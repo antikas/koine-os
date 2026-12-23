@@ -70,6 +70,8 @@ For the full four-layer model and shared skills layout, see [../../method/instru
 
 Codex provides workspace tools, environment context, MCP connections, visible tool results, isolated subagents, and configured lifecycle hooks (`session_open`, `session_close`, and `pre_tool_use`). Because `per_turn` and `pre_close` hooks are declared `none`, those checks degrade per [../graceful-degradation.md](../graceful-degradation.md): `per_turn` principles fire at the native `pre_tool_use` hook, and `pre_close` principles fire as advisory context at `session_open` with no close gate.
 
+Codex also has a `Stop` event at the end of a turn. An operator can install the [optional end-of-turn check](../../adapters/codex/README.md#optional-end-of-turn-check) there. That check reads only the last reply. It does not run `pre_close` principles or reviewer chains, so `pre_close` stays `none` and the fallback above still applies whether or not it is installed.
+
 ## Verification
 
 A clean-session probe passes when Codex can:

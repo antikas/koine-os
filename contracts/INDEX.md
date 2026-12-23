@@ -1,6 +1,6 @@
 ---
 name: Delivery Contracts Index
-description: Index of the Koine-OS delivery capability contract, graceful degradation rules, versioning policy, presets, and runtime profiles
+description: Index of working agreements, delivery capability contracts, presets, and runtime profiles
 type: index
 tags:
   - type/index
@@ -11,12 +11,17 @@ aliases:
   - Delivery Contracts
 ---
 
-# Delivery contracts
+# Contracts
 
 The delivery contract defines how a runtime declares its capabilities to the composition layer, how missing capabilities degrade without silent failure, and how contract versions are negotiated at session open.
 
+## Working agreement
+
+- [working-method-and-owner-gates.md](working-method-and-owner-gates.md): fillable agreement for authority, review, recovery, and release decisions
+
 ## Core contract documents
 
+- [agent-contract-v0.md](agent-contract-v0.md): agent capability, governance, evaluation, ports, and runtime binding
 - [delivery-capability-schema.md](delivery-capability-schema.md): v1 descriptor schema, terms, value enums, test criteria, and validator rules
 - [graceful-degradation.md](graceful-degradation.md): per-capability fallback rules, session-open notification discipline, and the narrow refusal boundary
 - [versioning.md](versioning.md): semantic version negotiation between the composition layer and a runtime profile

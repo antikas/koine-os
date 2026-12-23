@@ -23,7 +23,7 @@ Contract changes in the period 2026-03-15 to 2026-04-08. One breaking change in 
 - **Released:** 2026-03-22 (v2.0).
 - **Deprecation of v1.x:** announced same day.
 - **Migration deadline:** 2026-06-30.
-- **Affected consumers:** three downstream teams still on v1.x as of 2026-04-08.
+- **Affected consumers:** three downstream teams used v1.x. Their status on 2026-04-08 is below.
   - Client Reporting (Marcus Feld's team).
   - Risk Aggregation.
   - Regulatory Reporting (FCA submissions).

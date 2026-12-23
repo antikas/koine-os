@@ -111,7 +111,9 @@ How the runtime exposes tools to the composition layer and receives retrieval ca
 
 ### `capabilities.signal_sources`
 
-Four Boolean (`yes | no`) fields declaring which context signal sources the runtime exposes to composition:
+Use YAML Booleans `true` and `false` for new signal descriptors. For these four fields, also accept the legacy values `yes` and `no`. A YAML loader may already have parsed these as Booleans. Map the literal strings `yes` and `no` to true and false respectively. Reject other strings and numbers. Keep this conversion local to the four signal fields.
+
+The fields declare which context signal sources the runtime exposes to composition.
 
 - `cs1_explicit`: explicit caller declaration (direct command or skill invocation with domain specified)
 - `cs2_inferred`: inferred from conversation or task content
@@ -132,7 +134,7 @@ How traces produced by `explain()` calls surface to the caller.
 
 ### `capabilities.subagent`
 
-Whether the runtime supports subagent invocation.
+This field is an enum. Quote `"yes"` and `"no"` when writing YAML. To read older descriptors, map a Boolean from an unquoted value back to the corresponding enum member. Keep `limited` as a string. The value describes whether the runtime supports subagent invocation.
 
 - `yes`: subagent supported with full isolation (separate context window)
 - `limited`: subagent-like mechanism available but with caveats (for example, shared context, no isolation)
