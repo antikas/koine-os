@@ -61,7 +61,7 @@ The current snapshot of client portfolio positions, as of the most recent market
 
 ## Applicable patterns
 
-- **`snapshot-from-event-series`** (blessed 2026-01-14, ADR-014). The `holdings-current` snapshot is reconstructed daily from the `holdings-daily` event series plus intraday movements. Reference implementation under `reference-implementations/snapshot-from-event-series/`.
+- **`snapshot-from-event-series`** (blessed 2026-01-14, ADR-014). The `holdings-current` snapshot is reconstructed daily from the `holdings-daily` event series plus intraday movements. The fictional firm keeps the reference implementation in its own code library, outside this worked example.
 
 ## Open questions
 

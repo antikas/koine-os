@@ -1,6 +1,6 @@
 ---
 name: Method Documents Index
-description: Index of the Koine-OS method documents (five numbered stages plus six thematic documents) plus reference material
+description: Index of the Koine-OS method documents and reference material
 type: index
 tags:
   - type/index
@@ -11,7 +11,7 @@ aliases:
 
 # Method documents
 
-The Koine-OS method is five numbered stages plus six thematic documents that cut across every stage. Recommended reading order: [00-overview.md](00-overview.md) first for the at-a-glance map; then the five numbered stages in order (01 through 05); then the six thematic documents alongside (not after, they cut across every stage so a return reading is normal).
+The Koine-OS method is five numbered stages plus thematic documents that cut across every stage. Recommended reading order: [00-overview.md](00-overview.md) first for the at-a-glance map; then the five numbered stages in order (01 through 05); read the thematic documents alongside them.
 
 ## The five numbered stages
 
@@ -19,7 +19,7 @@ The Koine-OS method is five numbered stages plus six thematic documents that cut
 2. [02-bus-factor-audit.md](02-bus-factor-audit.md), Stage 2: rank tacit-knowledge holders by damage-on-loss to find the highest-value skill candidates
 3. [03-minimum-viable-os.md](03-minimum-viable-os.md), Stage 3: ship three to five skills with reviewer pairs and one forcing function, not thirty
 4. [04-forcing-function-handoff.md](04-forcing-function-handoff.md), Stage 4: tie OS updates to a ritual the team already has and cannot skip
-5. [05-factory-feedback-loop.md](05-factory-feedback-loop.md), Stage 5: review the instance every four weeks; lift generic patterns back into the core
+5. [05-factory-feedback-loop.md](05-factory-feedback-loop.md), Stage 5: sharpen unresolved intent, review daily evidence within bounds, and periodically lift generic patterns into the core
 
 ## Thematic documents
 
@@ -31,6 +31,7 @@ Read alongside the stages, not after them.
 - [project-lifecycle.md](project-lifecycle.md), how a project moves from incubation in the knowledge base to graduation into a build repository without evacuating the reasoning
 - [instruction-inheritance.md](instruction-inheritance.md), the four-layer instruction stack (universal core, repository AGENTS.md, thin per-runtime shims, shared .agents/skills) and why standing rules stay out of vendor memory
 - [harness-decoupling.md](harness-decoupling.md), how logic, enforcement, and tools stay apart behind one harness port with swappable execution lanes and tool-server safety boundaries
+- [operational-vs-knowledge-plane.md](operational-vs-knowledge-plane.md), how to read live facts from their owning systems and synthesise durable knowledge
 
 ## Reference
 

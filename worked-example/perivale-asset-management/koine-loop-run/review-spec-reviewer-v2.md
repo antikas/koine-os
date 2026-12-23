@@ -26,7 +26,7 @@ Each criterion was checked against the specific fix applied in `draft-v2.md`, fo
 
 ### Criterion 2, SLA stated unambiguously
 
-**PASS.** Now reads "18:00 UK business day T+0, subject to upstream delay propagation rules declared in the `holdings-daily` contract. Intraday refreshes are on a best-effort basis and do not carry an SLA." Named timezone, named wall-clock time, upstream delay propagation referenced, intraday scope addressed.
+**PASS.** Now reads "18:00 UK business day T+0, subject to upstream delay propagation rules declared in the `holdings-daily` contract. This version provides one daily delivery." Named timezone, named wall-clock time, upstream delay propagation referenced, intraday scope addressed.
 
 ### Criterion 3, upstream dependencies named
 
@@ -46,7 +46,7 @@ Each criterion was checked against the specific fix applied in `draft-v2.md`, fo
 
 ### Criterion 7, open questions have named owners and target dates
 
-**PASS.** The open question now names Priya Raman as the owner and states the target resolution date ("the next monthly platform governance meeting"), plus a fallback ("if not resolved by then, the spec lands at v1.0 without the field and intraday becomes a v2.0 consideration"). The fallback is a strong improvement over v1.
+**PASS.** The open question now names Priya Raman as the owner and states the target resolution date ("the platform governance meeting on 13 May 2026"), plus a fallback ("if not resolved by then, the spec lands at v1.0 without the field and intraday becomes a v2.0 consideration"). The fallback is a strong improvement over v1.
 
 ### Criterion 8, spec fits on a page modulo the contract table
 

@@ -1,29 +1,27 @@
 ---
-name: Explanatory Documentation Index
-description: One-page map of the reader-facing explanatory guides for Koine-OS architecture, multi-runtime decoupling, and version migration
+name: Koine-OS guides
+description: Choose a job to try, check the result and set up the tools you use.
 type: index
-tags:
-  - type/index
-  - project/koine-os
-  - scope/docs
-aliases:
-  - Docs Index
-  - Explanatory Docs
 ---
 
-# Explanatory documentation
+# Using Koine-OS
 
-Reader-facing guides that explain how Koine-OS fits together from zero, how to run one team operating system across multiple AI runtimes, and how to upgrade an existing fork.
+If you're new to Koine-OS, start with [a job you know well](../README.md). You can try a supplier payment check or review a fictional investment firm's draft agreement.
 
-## Guides
+## Put it to work
 
-- [architecture-overview.md](architecture-overview.md): complete cold-reader overview of Koine-OS, covering the five stages, twelve knowledge disciplines, Koine Loop, project lifecycle, four-layer instruction stack, delivery capability contract, logic/enforcement/tools separation, and companion repositories
-- [harness-decoupling-guide.md](harness-decoupling-guide.md): practical walkthrough for running one team operating system across Claude Code, Codex, Antigravity, and GitHub Copilot with thin shims, shared skills, capability presets, graceful degradation, and tool-server safety
-- [migrating-from-v2026-04.md](migrating-from-v2026-04.md): step-by-step upgrade guide for teams moving an existing v2026.04 fork to v2026.12
+| I want to... | Guide |
+|---|---|
+| Choose work for myself or my team | [Set up a job for an AI coworker](architecture-overview.md) |
+| Reuse my instructions in different AI tools | [Connect the tools to the same project files](harness-decoupling-guide.md) |
+| Tell whether an answer is still true | [Check a current fact and find an earlier decision](memory-and-composition-overview.md) |
+| Test what an assistant is allowed to do | [Check a change of supplier bank details](checking-supplier-payments.md) |
 
-## Where to go next
+For the underlying specifications, see the [method](../method/INDEX.md), [agreements and permissions](../contracts/INDEX.md) and [tool setup](../adapters/INDEX.md).
 
-- [../README.md](../README.md): high-level introduction and adoption entry point
-- [../method/INDEX.md](../method/INDEX.md): detailed method specifications for every stage and cross-cutting discipline
-- [../contracts/INDEX.md](../contracts/INDEX.md): delivery capability schema, graceful degradation rules, presets, and runtime profiles
-- [../adapters/INDEX.md](../adapters/INDEX.md): concrete runtime adapters for Claude Code, Codex, Antigravity, and GitHub Copilot
+## Upgrade an existing copy
+
+Keep your own rules and examples when you update the files. Start with the guide that matches your copy.
+
+- [From v2026.04 to v2026.12](migrating-from-v2026-04.md)
+- [From v2026.12 to v2027.01](migrating-from-v2026-12.md)

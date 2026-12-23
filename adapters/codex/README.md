@@ -45,6 +45,7 @@ See [WRAPPER-TEMPLATE.md](WRAPPER-TEMPLATE.md) for the canonical `.agents/skills
 | Workspace tools | Inspect evidence and make approved changes in the repository. |
 | MCP connections | Query external and operational sources through their live interfaces. |
 | Collaboration agents | Separate bounded work and fan out independent reviewers when the method calls for delegation. |
+| Optional `Stop` hook | Check the last reply for handed-back work when an operator installs it. |
 | Explicit verification gates | Run per-turn and pre-close checks through explicit instructions where the hook layer has no matching event. |
 
 ## Project inheritance
@@ -74,6 +75,65 @@ The loop shape is identical across runtimes:
 5. Use [WRAPPER-TEMPLATE.md](WRAPPER-TEMPLATE.md) to generate `.agents/skills/<name>/SKILL.md` for each neutral prompt the instance adopts.
 6. Commit the snapshot with delta notation (`ADDED: koine-os vYYYY.MM snapshot, first instance commit`).
 
+## Optional end-of-turn check
+
+[`../handback_gate.py`](../handback_gate.py) is an opt-in `Stop` hook. It reads the last reply and asks the agent to continue once when that reply clearly hands authorised work back, asks for routine permission or leaves independent work waiting on an unrelated decision. The rule it supports is in the [working method](../../contracts/working-method-and-owner-gates.md#decisions-and-owner-gates). Nothing in this pack enables it. The event interface is described in the [runtime hook reference](https://learn.chatgpt.com/docs/hooks#stop).
+
+### Set it up
+
+1. Save the script at a stable absolute path outside any temporary folder. It needs Python 3 and nothing else.
+2. Choose the hooks file for the scope you want: `.codex/hooks.json` in one trusted project, or `hooks.json` in your user-level Codex configuration directory. If that layer already defines hooks inline in `config.toml`, add the same handler there instead of using both forms. Copy the current file to a backup beside it. If there is no file yet, note that instead.
+3. Add the handler beside any existing `Stop` handlers. Keep every other key and hook. In this example `existing-stop-command` stands for a handler you already have; leave that entry out if you have none.
+
+```json
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "existing-stop-command"
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"/absolute/path/to/handback_gate.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+   Replace the placeholder and keep the escaped quotes so a path with spaces works. Where Python 3 has another name, such as `py -3` on Windows, use that name. Keep the handler synchronous: a background handler cannot return a decision in time.
+4. Test the command with synthetic payloads. The first prints a `block` decision and the second prints `{}`. Both exit zero.
+
+```sh
+printf '%s' '{"hook_event_name":"Stop","stop_hook_active":false,"last_assistant_message":"Please run the tests."}' | python3 "/absolute/path/to/handback_gate.py"
+printf '%s' '{"hook_event_name":"Stop","stop_hook_active":false,"last_assistant_message":"The change is complete and all tests pass."}' | python3 "/absolute/path/to/handback_gate.py"
+```
+
+5. Start a new session. In clients that support it, open `/hooks`, review the exact command and trust it. Codex skips a new or changed hook until it is trusted, so repeat the review after every edit. In a client without `/hooks`, follow its documented trust step and treat the check as inactive until a live test shows it running.
+
+### Remove it
+
+Restore the backup if nothing else in the hooks file has changed since. Otherwise delete only this handler and keep later edits. If the file did not exist before, delete it. Start a new session, confirm in `/hooks` that the handler is gone and your earlier hooks remain, then delete the script.
+
+### What it can and cannot do
+
+- Its only evidence is the wording of the last reply. It cannot inspect live work, read the session, know what the user intended or tell whether a claim is true. It can miss a handback or question a legitimate reply.
+- It cannot ask the user a question, grant approval, prevent a forced stop or guarantee completion. A block repeats one fixed instruction and never quotes the reply.
+- It allows the stop whenever `stop_hook_active` is true, so it adds at most one continuation per stop. It also allows other events, including `SubagentStop`, and any invalid, empty or oversized input.
+- A user interruption happens outside `Stop` and always stands. A reply that acknowledges a cancellation is allowed unless it also hands back or defers separate work.
+- It suits interactive sessions that carry out work. Leave it off for sessions that mainly discuss, plan or advise.
+- The agent follows the working method throughout the task, with or without this check.
+
 ## Verification
 
 A clean Codex session passes when it loads the global core rules and the nearest project `AGENTS.md`, then demonstrates the core behaviour probes:
@@ -98,6 +158,7 @@ Static checks confirm two invariants:
 - [../claude-code/README.md](../claude-code/README.md): Claude Code adapter
 - [../antigravity/README.md](../antigravity/README.md): Antigravity adapter
 - [../copilot/README.md](../copilot/README.md): Copilot adapter
+- [../handback_gate.py](../handback_gate.py): the optional end-of-turn check
 - [../INDEX.md](../INDEX.md): all runtime adapters
 - [../../method/instruction-inheritance.md](../../method/instruction-inheritance.md): four-layer instruction stack and shared skills
 - [../../method/the-koine-loop.md](../../method/the-koine-loop.md): the loop this adapter runs

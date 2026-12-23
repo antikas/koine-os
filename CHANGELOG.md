@@ -4,6 +4,15 @@ Significant changes to the Koine-OS pack. New snapshots are cut
 periodically from the author's private working version. Between
 snapshots the public repo does not change.
 
+## v2027.01
+
+- **Operational and knowledge planes**: guidance for querying live facts from their owner and synthesising durable knowledge.
+- **Working agreement**: a fillable contract for authority, owner decisions, review and recovery.
+- **Agent contract**: a declaration of agent capabilities, governance, evaluation and runtime binding.
+- **Feedback loop**: guidance for sharpening unresolved intent and reviewing evidence continuously.
+- **Memory and composition**: a layered overview and a migration guide for existing v2026.12 forks.
+- **Work during pending decisions**: the working agreement now says how an agent continues independent work while a decision is open and when it may stop. An optional `Stop` hook for Claude Code and Codex, `adapters/handback_gate.py`, checks the last reply for authorised work handed back to the user. It is off until you install it.
+
 ## v2026.12
 
 - **compile-source**: runtime-neutral skill for the Sources Inbox discipline (Discipline 9). Reads raw material from an instance's `sources/` inbox, proposes refined artefacts with provenance, registers them in the nearest INDEX, and archives the source on apply. Ships with a paired Tier 2 reviewer plus Claude Code skill and Copilot prompt adapter examples. The discipline's "or a ritual" carve-out remains; the skill is the default reference implementation.
